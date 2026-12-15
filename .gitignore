@@ -4,3 +4,7 @@
 
 # Local scratch
 node_modules/
+
+# Local agent tooling
+.atl/
+.claude/
