@@ -76,20 +76,6 @@ window.PROJECTS = [
     url: "https://loft-tau.vercel.app/"
   },
   {
-    slug: "agiltech",
-    name: "Agiltech",
-    client: "BusinessTech consultancy",
-    category: "website",
-    year: 2026,
-    status: null,
-    summary:
-      "A marketing site for a B2B tech consultancy, with a hand-built Matrix-style canvas hero in the brand green and clear blocks for AI, web apps, mobile and automation.",
-    stack: ["React", "Vite", "Tailwind", "Framer Motion", "Canvas API"],
-    cover: { src: "assets/work/agiltech.jpg", width: 1334, height: 902, alt: "Agiltech home page: the logo over a green Matrix-style background" },
-    glow: "#00c289",
-    url: "https://agiltech.tech/"
-  },
-  {
     slug: "dialogica",
     name: "Dialógica",
     client: "Learning consultancy",
