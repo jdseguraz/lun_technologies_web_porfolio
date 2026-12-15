@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luna Technologies — Web design &amp; development studio</title>
-  <meta name="claude:search" content="Portfolio website for Luna Technologies, a web design and development studio. Visitors browse featured web projects, filter them by type, read services and process in ten languages, and get in touch. Night-sky look with an illustrated moon, orbiting project satellites and a starfield. Agency site, studio showcase, case studies.">
-  <meta name="description" content="Luna Technologies designs and builds websites and web platforms with care, from first sketch to launch.">
+  <title>Luna Technologies — Software development studio</title>
+  <meta name="claude:search" content="Portfolio website for Luna Technologies, a software development studio that builds websites, apps, automations, AI tools and business software. Visitors browse featured projects, filter them by type, read services and process in ten languages, and get in touch. Night-sky look with an illustrated moon, orbiting project satellites and a starfield. Software agency site, studio showcase, case studies.">
+  <meta name="description" content="Luna Technologies designs and builds websites, apps, automations and business software. If software can solve it, we build it.">
   <meta name="theme-color" content="#0a0c11">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,9 +62,9 @@
     <section class="hero band">
       <canvas id="stars" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <p class="kicker" data-i18n="hero.kicker">Web design &amp; development studio</p>
-        <h1 data-i18n="hero.title">Websites that feel crafted, not assembled.</h1>
-        <p class="lead" data-i18n="hero.lead">Luna Technologies designs and builds portfolios, marketing sites and web platforms. Every project is shaped around one idea, then built to load fast and move with intent.</p>
+        <p class="kicker" data-i18n="hero.kicker">Software development studio</p>
+        <h1 data-i18n="hero.title">Software that feels crafted, not assembled.</h1>
+        <p class="lead" data-i18n="hero.lead">Luna Technologies designs and builds websites, apps, automations and business software: tools to manage your time, your finances and whatever your operation needs. If software can solve it, we build it.</p>
         <div class="actions">
           <a class="btn primary" href="#work" data-i18n="hero.see">See our work</a>
           <a class="btn ghost" href="#contact" data-i18n="hero.talk">Talk to us</a>
@@ -78,25 +78,70 @@
               <stop offset="55%" stop-color="#eeeae1" stop-opacity=".16"/>
               <stop offset="100%" stop-color="#eeeae1" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="face" cx="36%" cy="32%" r="75%">
-              <stop offset="0%" stop-color="#fffaf0"/>
-              <stop offset="100%" stop-color="#bdb6a8"/>
+            <!-- Limb darkening: the disc dims towards its edge, as the real Moon does. -->
+            <radialGradient id="face" cx="40%" cy="38%" r="70%">
+              <stop offset="0%" stop-color="#f6f2e8"/>
+              <stop offset="55%" stop-color="#dcd5c7"/>
+              <stop offset="88%" stop-color="#aaa396"/>
+              <stop offset="100%" stop-color="#7f796e"/>
             </radialGradient>
+            <!-- Crater bowl lit from the upper left: near wall in shadow, far wall bright. -->
+            <linearGradient id="pit" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4f4a42" stop-opacity=".6"/>
+              <stop offset="55%" stop-color="#8b857a" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#fffaf0" stop-opacity=".6"/>
+            </linearGradient>
+            <radialGradient id="ray">
+              <stop offset="0%" stop-color="#fffaf0" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#fffaf0" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="mare" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="terminator" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+            <!-- Fine surface mottling, masked to the disc. -->
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="11"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 .29  0 0 0 0 .27  0 0 0 0 .24  1.6 0 0 0 -.62"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
             <clipPath id="disc"><circle cx="300" cy="300" r="170"/></clipPath>
           </defs>
           <circle cx="300" cy="300" r="300" fill="url(#halo)"/>
           <circle class="orbit" cx="300" cy="300" r="232"/>
           <circle class="orbit" cx="300" cy="300" r="286"/>
-          <circle cx="300" cy="300" r="170" fill="url(#face)"/>
           <g clip-path="url(#disc)">
-            <g class="craters">
-              <circle cx="240" cy="230" r="34"/><circle cx="352" cy="200" r="16"/>
-              <circle cx="330" cy="330" r="46"/><circle cx="220" cy="350" r="20"/>
-              <circle cx="275" cy="420" r="13"/><circle cx="400" cy="275" r="11"/>
-              <circle cx="190" cy="275" r="9"/>
+            <g transform="rotate(-20 300 300)">
+              <circle cx="300" cy="300" r="170" fill="url(#face)"/>
+              <!-- Maria, placed roughly as on the near side of the Moon. -->
+              <g fill="#6f6a61" opacity=".5" filter="url(#mare)">
+                <ellipse cx="205" cy="300" rx="42" ry="78" transform="rotate(12 205 300)"/>
+                <ellipse cx="250" cy="222" rx="46" ry="38"/>
+                <ellipse cx="300" cy="168" rx="72" ry="10" transform="rotate(-4 300 168)"/>
+                <ellipse cx="328" cy="222" rx="26" ry="24"/>
+                <ellipse cx="295" cy="262" rx="22" ry="16"/>
+                <ellipse cx="352" cy="268" rx="34" ry="28"/>
+                <ellipse cx="422" cy="232" rx="18" ry="15"/>
+                <ellipse cx="402" cy="312" rx="20" ry="30"/>
+                <ellipse cx="362" cy="330" rx="14" ry="13"/>
+                <ellipse cx="270" cy="360" rx="34" ry="24"/>
+                <ellipse cx="222" cy="372" rx="16" ry="15"/>
+              </g>
+              <circle cx="300" cy="300" r="170" fill="#fff" opacity=".4" filter="url(#grain)"/>
+              <!-- Bright ray craters, then crater bowls. -->
+              <circle cx="282" cy="428" r="34" fill="url(#ray)" opacity=".35"/>
+              <circle cx="262" cy="290" r="24" fill="url(#ray)" opacity=".25"/>
+              <circle cx="190" cy="268" r="9" fill="url(#ray)" opacity=".6"/>
+              <g fill="url(#pit)">
+                <circle cx="282" cy="428" r="8"/><circle cx="262" cy="290" r="9"/>
+                <circle cx="222" cy="292" r="5"/><circle cx="268" cy="176" r="7"/>
+                <circle cx="330" cy="410" r="11"/><circle cx="370" cy="395" r="7"/>
+                <circle cx="240" cy="440" r="9"/><circle cx="310" cy="455" r="6"/>
+                <circle cx="350" cy="440" r="5"/><circle cx="255" cy="405" r="5"/>
+              </g>
+              <!-- Night side with a soft terminator; a trace of earthshine stays visible. -->
+              <path d="M300 130A88 170 0 0 1 300 470L300 520L560 520L560 80L300 80Z" fill="#06080c" opacity=".9" filter="url(#terminator)"/>
             </g>
-            <circle cx="400" cy="400" r="220" fill="#0a0c11" opacity=".5"/>
           </g>
+          <circle cx="300" cy="300" r="170" fill="none" stroke="#fffaf0" stroke-opacity=".08" stroke-width="1.5"/>
         </svg>
         <figcaption class="orbiters">
           <span class="orbiter o1"><i></i>CONTRA/LUZ</span>
@@ -112,6 +157,26 @@
     <section class="band work" id="work">
       <div class="head">
         <h2 data-i18n="work.title">Selected work</h2>
+      </div>
+
+      <!-- Featured projects on a 3D ring; the canvas is decorative, the caption below carries the content. -->
+      <div class="featured">
+        <div class="warp" id="warp" role="region" aria-roledescription="carousel" aria-label="Featured projects" data-i18n-aria="work.carousel" tabindex="0">
+          <button class="warp-arrow prev" id="warp-prev" type="button" aria-label="Previous project" data-i18n-aria="work.prev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="warp-arrow next" id="warp-next" type="button" aria-label="Next project" data-i18n-aria="work.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="feature" id="feature"></div>
+      </div>
+
+    </section>
+
+    <section class="band all-work" id="all-work" aria-labelledby="all-title">
+      <div class="head all-head">
+        <h2 id="all-title" data-i18n="work.all">All projects</h2>
         <div class="filters" role="group" aria-label="Filter projects" data-i18n-aria="filter.label">
           <button class="chip on" data-f="all" aria-pressed="true" data-i18n="filter.all">All</button>
           <button class="chip" data-f="website" aria-pressed="false" data-i18n="filter.website">Websites</button>
@@ -134,21 +199,98 @@
     <section class="band studio" id="studio">
       <div class="studio-copy">
         <h2 data-i18n="studio.title">A small studio with a clear orbit.</h2>
-        <p data-i18n="studio.p1">We keep teams small so the people who design your site are the people who build it. That means fewer handoffs, faster decisions and details that survive all the way to launch.</p>
+        <p data-i18n="studio.p1">We keep teams small so the people who design your product are the people who build it. That means fewer handoffs, faster decisions and details that survive all the way to launch.</p>
         <p data-i18n="studio.p2">We work in modern, well-supported tools and hand over code your team can keep growing.</p>
       </div>
       <ul class="principles">
-        <li><strong data-i18n="pr1.t">One idea per site.</strong> <span data-i18n="pr1.d">A concept you can name in a sentence, carried through type, colour and motion.</span></li>
-        <li><strong data-i18n="pr2.t">Speed is design.</strong> <span data-i18n="pr2.d">Images sized right, motion that never blocks reading, pages that work on a slow phone.</span></li>
+        <li><strong data-i18n="pr1.t">One idea per product.</strong> <span data-i18n="pr1.d">A clear purpose you can name in a sentence, carried through every screen, flow and line of code.</span></li>
+        <li><strong data-i18n="pr2.t">Speed is design.</strong> <span data-i18n="pr2.d">Light code, quick screens and software that still works on a slow phone or an old laptop.</span></li>
         <li><strong data-i18n="pr3.t">Yours to keep.</strong> <span data-i18n="pr3.d">Clean code, simple content editing and documentation at handover.</span></li>
       </ul>
     </section>
 
-    <section class="band contact" id="contact">
-      <h2 data-i18n="contact.title">Have a project in mind?</h2>
+    <section class="band purpose" id="purpose" aria-labelledby="purpose-title">
+      <h2 id="purpose-title" data-i18n="purpose.title">Why we exist</h2>
+      <div class="purpose-grid">
+        <article class="purpose-card">
+          <span class="phase half" aria-hidden="true"></span>
+          <h3 data-i18n="mission.label">Mission</h3>
+          <p data-i18n="mission.text">We design and build software (websites, apps, automations and business tools) that solves real problems with one clear idea and the craft to carry it: fast, reliable and yours to keep.</p>
+        </article>
+        <article class="purpose-card">
+          <span class="phase full" aria-hidden="true"></span>
+          <h3 data-i18n="vision.label">Vision</h3>
+          <p data-i18n="vision.text">By 2030, to be the studio Latin American businesses turn to when they need software that truly solves their problem, and to prove from Colombia that independent craft can stand beside any studio in the world.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact.title">Have a project in mind?</h2>
       <p data-i18n="contact.text">Tell us what you are building and where you want it to go. We will come back with questions, a rough plan and an honest estimate.</p>
-      <a class="btn primary big" href="mailto:hello@lunatechnologies.co?subject=New%20project">hello@lunatechnologies.co</a>
-      <p class="note" data-i18n="contact.note">Sample contact address, replace before launch.</p>
+
+      <!-- Squishy quote cards (vanilla port of a framer-motion pricing card): hover or focus squeezes the shapes behind the text. -->
+      <div class="plans">
+        <article class="plan plan-site">
+          <span class="plan-tag" data-i18n="plan.site.tag">To sell</span>
+          <h3 class="plan-name" data-i18n="plan.site.name">Business website</h3>
+          <p data-i18n="plan.site.desc">A site that explains what you offer, earns trust and turns visits into customers.</p>
+          <button class="plan-cta" type="button" data-plan="site" data-i18n="plan.cta">Get a quote</button>
+          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
+            <circle class="s1" cx="160.5" cy="114.5" r="101.5" fill="rgb(0 0 0 / .2)"/>
+            <ellipse class="s2" cx="160.5" cy="265.5" rx="101.5" ry="43.5" fill="rgb(0 0 0 / .2)"/>
+          </svg>
+        </article>
+        <article class="plan plan-folio">
+          <span class="plan-tag" data-i18n="plan.folio.tag">To show</span>
+          <h3 class="plan-name" data-i18n="plan.folio.name">Portfolio website</h3>
+          <p data-i18n="plan.folio.desc">Your work at its best: projects, story and a clear way to hire you.</p>
+          <button class="plan-cta" type="button" data-plan="folio" data-i18n="plan.cta">Get a quote</button>
+          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
+            <rect class="s1" x="14" width="153" height="153" rx="15" fill="rgb(0 0 0 / .2)"/>
+            <rect class="s2" x="155" width="153" height="153" rx="15" fill="rgb(0 0 0 / .2)"/>
+          </svg>
+        </article>
+        <article class="plan plan-auto">
+          <span class="plan-tag" data-i18n="plan.auto.tag">To save time</span>
+          <h3 class="plan-name" data-i18n="plan.auto.name">Automation</h3>
+          <p data-i18n="plan.auto.desc">Repetitive tasks, reports and tools connected so they run without you.</p>
+          <button class="plan-cta" type="button" data-plan="auto" data-i18n="plan.cta">Get a quote</button>
+          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
+            <path class="s3" d="M148.893 157.531C154.751 151.673 164.249 151.673 170.107 157.531L267.393 254.818C273.251 260.676 273.251 270.173 267.393 276.031L218.75 324.674C186.027 357.397 132.973 357.397 100.25 324.674L51.6068 276.031C45.7489 270.173 45.7489 260.676 51.6068 254.818L148.893 157.531Z" fill="rgb(0 0 0 / .2)"/>
+            <path class="s2" d="M148.893 99.069C154.751 93.2111 164.249 93.2111 170.107 99.069L267.393 196.356C273.251 202.213 273.251 211.711 267.393 217.569L218.75 266.212C186.027 298.935 132.973 298.935 100.25 266.212L51.6068 217.569C45.7489 211.711 45.7489 202.213 51.6068 196.356L148.893 99.069Z" fill="rgb(0 0 0 / .2)"/>
+            <path class="s1" d="M148.893 40.6066C154.751 34.7487 164.249 34.7487 170.107 40.6066L267.393 137.893C273.251 143.751 273.251 153.249 267.393 159.106L218.75 207.75C186.027 240.473 132.973 240.473 100.25 207.75L51.6068 159.106C45.7489 153.249 45.7489 143.751 51.6068 137.893L148.893 40.6066Z" fill="rgb(0 0 0 / .2)"/>
+          </svg>
+        </article>
+      </div>
+
+    </section>
+
+    <section class="band quote-band" id="quote-section" aria-labelledby="quote-title">
+      <!-- No backend: the form writes the message and hands it to the visitor's own WhatsApp or Gmail. -->
+      <form class="quote" id="quote" novalidate>
+        <h2 id="quote-title" data-i18n="quote.title">Tell us what you need</h2>
+        <fieldset class="quote-types">
+          <legend data-i18n="quote.type">What do you want to build?</legend>
+          <label class="type-chip"><input type="radio" name="type" value="site" checked><span data-i18n="plan.site.name">Business website</span></label>
+          <label class="type-chip"><input type="radio" name="type" value="folio"><span data-i18n="plan.folio.name">Portfolio website</span></label>
+          <label class="type-chip"><input type="radio" name="type" value="auto"><span data-i18n="plan.auto.name">Automation</span></label>
+          <label class="type-chip"><input type="radio" name="type" value="other"><span data-i18n="quote.other">Something else</span></label>
+        </fieldset>
+        <label class="field"><span data-i18n="quote.name">Your name</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+        <label class="field field-msg"><span data-i18n="quote.msg">Your project</span><textarea name="msg" rows="5" maxlength="1500" required data-i18n-ph="quote.ph" placeholder="What should it do, who is it for, and do you have a date in mind?"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="quote.consent">I agree that Luna Technologies may use this information to reply to my request.</span></label>
+        <p class="quote-error" id="quote-error" role="alert" hidden></p>
+        <div class="quote-send">
+          <button class="btn primary" type="submit" value="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 1a4.5 4.5 0 0 1-2.4-2.4l1-1-1-2Z"/></svg><span data-i18n="quote.wa">Send by WhatsApp</span></button>
+          <button class="btn ghost" type="submit" value="gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span data-i18n="quote.gmail">Send by Gmail</span></button>
+        </div>
+        <div class="quote-notes">
+          <p class="note" data-i18n="quote.hint">Your WhatsApp or Gmail opens with the message ready. Nothing is sent until you press send.</p>
+          <p class="note"><span data-i18n="quote.alt">Use another email app? Write to</span> <a class="mail-link" href="mailto:hello@lunatechnologies.co">hello@lunatechnologies.co</a></p>
+          <p class="note" data-i18n="contact.note">Sample contact address, replace before launch.</p>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -167,6 +309,7 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/warp-carousel.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

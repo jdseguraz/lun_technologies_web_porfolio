@@ -1,6 +1,6 @@
 # Luna Technologies portfolio — v1
 
-Static portfolio site for the studio. No build step, no dependencies.
+Static portfolio site for the studio: websites, apps, automation, AI and business software. No build step, no dependencies.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ Open `http://localhost:4321`.
 
 ### Add a project
 
-Append an object to `window.PROJECTS` in `js/projects.js` with `cover: { src, alt }` pointing to a 1600×1000 screenshot in `assets/work/`, and set `url` when the site is live. Then add `p.<slug>.client`, `p.<slug>.summary` (and `p.<slug>.status` if any) to each language in `js/i18n.js`; English is the fallback for anything missing.
+Append an object to `window.PROJECTS` in `js/projects.js` with `cover: { src, width, height, alt }` pointing to a screenshot in `assets/work/`, a `glow` colour for the featured carousel, and set `url` when the site is live. Every project appears twice: on the featured 3D carousel (`js/warp-carousel.js`, cards painted in `js/main.js`) and in the "All projects" masonry below it. A tall full-page screenshot keeps its height in the masonry, which is what gives it the Pinterest look. Then add `p.<slug>.client`, `p.<slug>.summary` (and `p.<slug>.status` if any) to each language in `js/i18n.js`; English is the fallback for anything missing.
 
 ### Languages
 
