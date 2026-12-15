@@ -1,0 +1,6 @@
+# macOS metadata (AppleDouble files appear on external volumes)
+._*
+.DS_Store
+
+# Local scratch
+node_modules/
