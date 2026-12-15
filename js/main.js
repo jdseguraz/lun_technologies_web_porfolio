@@ -107,8 +107,9 @@
       <div class="meta"><span>${esc(t(`p.${p.slug}.client`, p.client))} · ${esc(p.year)}</span><span class="count">${pad(i + 1)} / ${pad(PROJECTS.length)}</span></div>
       <h3>${esc(p.name)}${status ? ` <span class="pill">${esc(status)}</span>` : ""}</h3>
       <p>${esc(t(`p.${p.slug}.summary`, p.summary))}</p>
-      <ul class="stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-      ${p.url ? `<a class="visit" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(t("work.visit"))}<span class="sr-only"> (${esc(t("work.newtab"))})</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>` : ""}`;
+      <ul class="stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+    // No link here: the caption is visually hidden, so a focusable link in it would be invisible.
+    // The same project's link is in the "All projects" grid below.
   };
 
   const coverImages = new Map();
@@ -232,6 +233,7 @@
       paint: paintProjectCard,
       glows: PROJECTS.map((p) => p.glow),
       background: "#0a0c11", // same as --bg, so the stage has no visible edge
+      trail: 0.34, // the lens smear keeps about a third of the way to the screen edge, so wide screens stay calm
       autoplay: true,
       interval: 4.5,
       step: 1,

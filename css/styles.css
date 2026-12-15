@@ -121,7 +121,10 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 /* Featured carousel */
-.featured { margin-bottom: clamp(64px, 9vw, 120px); }
+.featured { margin-bottom: 0; } /* the caption under the ring is screen-reader only, so no space is kept for it */
+/* The ring is the content here, so the section title is a small label instead of a headline. */
+.work .head h2 { font: 600 15px/1.2 var(--body); letter-spacing: 0; color: var(--accent); }
+.work .head { margin-bottom: 8px; }
 /* No frame: the stage paints the page colour and runs edge to edge, so the ring sits directly on the page. */
 .featured .warp { position: relative; height: clamp(440px, 56vw, 640px); max-width: none; width: calc(100vw - var(--sbw, 0px)); margin-inline: calc(50% - 50vw + var(--sbw, 0px) / 2); overflow: hidden; background: var(--bg); direction: ltr; outline: none; }
 .warp:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }

@@ -159,7 +159,8 @@
         <h2 data-i18n="work.title">Selected work</h2>
       </div>
 
-      <!-- Featured projects on a 3D ring; the canvas is decorative, the caption below carries the content. -->
+      <!-- Featured projects on a 3D ring; the canvas is decorative. Each card already shows its project,
+           so the caption is for screen readers only. -->
       <div class="featured">
         <div class="warp" id="warp" role="region" aria-roledescription="carousel" aria-label="Featured projects" data-i18n-aria="work.carousel" tabindex="0">
           <button class="warp-arrow prev" id="warp-prev" type="button" aria-label="Previous project" data-i18n-aria="work.prev">
@@ -169,7 +170,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
-        <div class="feature" id="feature"></div>
+        <div class="feature sr-only" id="feature"></div>
       </div>
 
     </section>

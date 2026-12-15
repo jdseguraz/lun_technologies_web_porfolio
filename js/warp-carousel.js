@@ -5,7 +5,7 @@
 //
 // Usage:
 //   const c = WarpCarousel.create(rootElement, {
-//     count, paint(canvas, item, k), glows, background, warp, autoplay, interval, step,
+//     count, paint(canvas, item, k), glows, background, warp, trail, autoplay, interval, step,
 //     reducedMotion, onChange(item, byUser), onActivate(item)
 //   });
 //   c.next(); c.prev(); c.repaint(); c.setPaused(bool); c.destroy();
@@ -189,6 +189,7 @@ uniform vec3 uGlowCol[8];
 uniform vec3 uGlowShape[8];
 uniform vec3 uBg;
 uniform float uWarp;
+uniform float uTrail;
 uniform float uMix;
 out vec4 outColor;
 
@@ -319,7 +320,11 @@ vec3 render(vec2 pu, float halfH, int base){
     c.rgb = min(c.rgb * gain, vec3(c.a));
     acc[ch] = (c.rgb + (1.0 - c.a) * bg)[ch];
   }
-  return acc;
+  // Past the lens edge (360 units) the outermost column is smeared to the side of the stage;
+  // uTrail keeps that fraction of the run and fades the rest into the page.
+  float run = max(0.5 * uRes.x / uUnit - 360.0, 0.0) * uTrail;
+  float keep = 1.0 - smoothstep(360.0 + 0.3 * run, 360.0 + run, abs(pu.x));
+  return mix(bg, acc, keep);
 }
 
 void main(){
@@ -363,7 +368,7 @@ void main(){
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const tex = gl.createTexture();
     const loc = {};
-    for (const n of ["uTex", "uRes", "uUnit", "uPose", "uGlowCol", "uGlowShape", "uBg", "uWarp", "uMix"]) loc[n] = gl.getUniformLocation(prog, n);
+    for (const n of ["uTex", "uRes", "uUnit", "uPose", "uGlowCol", "uGlowShape", "uBg", "uWarp", "uTrail", "uMix"]) loc[n] = gl.getUniformLocation(prog, n);
     const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     return { gl, prog, tex, loc, aniso };
   }
@@ -489,6 +494,7 @@ void main(){
     const reduced = !!opt.reducedMotion;
     const autoplay = opt.autoplay !== false && !reduced;
     const warp = Math.max(0, Math.min(1, opt.warp ?? 1));
+    const trail = Math.max(0, Math.min(1, opt.trail ?? 1));
     const bg = parseColor(opt.background || "#10141c", [16, 20, 28]);
     const glowCols = Array.from({ length: N }, (_, l) => parseColor((opt.glows || [])[itemOf(l)] || "#ff5b3a"));
 
@@ -605,6 +611,7 @@ void main(){
         gl.uniform3fv(loc.uGlowShape, shapeArr);
         gl.uniform3f(loc.uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
         gl.uniform1f(loc.uWarp, warp);
+        gl.uniform1f(loc.uTrail, trail);
         gl.uniform1f(loc.uMix, mix);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       } else if (ctx2d) {
