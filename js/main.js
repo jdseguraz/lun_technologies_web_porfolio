@@ -22,8 +22,23 @@
   const t = (key, fallback) => I18N.strings[lang]?.[key] ?? I18N.strings.en?.[key] ?? fallback ?? key;
 
   // ---- Static content ---------------------------------------------------
-  const TOOLS = ["React", "Next.js", "Vite", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Remotion", "Lenis", "Vercel"];
-  document.getElementById("track").innerHTML = [...TOOLS, ...TOOLS].map((x) => `<span>${esc(x)}</span>`).join("");
+  // Logos in their brand colours. Simple Icons (CC0) shapes with each brand's own colour; the black
+  // marks (Next.js, Three.js, Vercel) use their white dark-background versions. Remotion's logo comes
+  // from its repository, Lenis's icon from its repository (assets/tools/lenis.png).
+  const TOOLS = {
+    "React": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#61DAFB\" d=\"M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z\"/></svg>",
+    "Next.js": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z\"/></svg>",
+    "Vite": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#9135FF\" d=\"M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z\"/></svg>",
+    "TypeScript": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" fill=\"#fff\"/><path fill=\"#3178C6\" d=\"M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z\"/></svg>",
+    "Tailwind CSS": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#06B6D4\" d=\"M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z\"/></svg>",
+    "GSAP": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#0AE448\" d=\"M9.83,7.59C10.647,7.595 11.267,7.828 11.672,8.282C12.055,8.713 12.239,9.336 12.219,10.132L12.205,10.193C12.197,10.211 12.185,10.229 12.17,10.243C12.14,10.272 12.099,10.288 12.057,10.288L10.398,10.288C10.29,10.288 10.199,10.2 10.199,10.093C10.199,9.669 10.071,9.435 9.809,9.383L9.689,9.372C9.347,9.372 9.125,9.583 9.119,9.951C9.112,10.361 9.344,10.734 10.004,11.374C10.872,12.19 11.221,12.913 11.204,13.867C11.177,15.411 10.127,16.41 8.531,16.41C7.716,16.41 7.093,16.191 6.678,15.761C6.258,15.324 6.066,14.683 6.106,13.855C6.108,13.813 6.125,13.772 6.155,13.743C6.185,13.714 6.226,13.698 6.267,13.698L7.983,13.698C8.007,13.699 8.03,13.705 8.052,13.715C8.073,13.726 8.092,13.741 8.107,13.76C8.12,13.775 8.129,13.793 8.135,13.813C8.14,13.832 8.141,13.853 8.137,13.873C8.118,14.171 8.171,14.394 8.288,14.518C8.363,14.598 8.469,14.639 8.599,14.639C8.916,14.639 9.102,14.414 9.109,14.024C9.115,13.687 9.007,13.39 8.427,12.792C7.676,12.058 7.003,11.3 7.024,10.108C7.037,9.416 7.311,8.784 7.798,8.327C8.312,7.845 9.014,7.59 9.83,7.59ZM4.047,7.618C4.794,7.612 5.381,7.842 5.789,8.303C6.221,8.79 6.44,9.524 6.441,10.485C6.44,10.527 6.422,10.567 6.392,10.597C6.362,10.626 6.322,10.643 6.28,10.643L4.479,10.643C4.448,10.642 4.417,10.629 4.395,10.607C4.373,10.584 4.361,10.553 4.36,10.522C4.346,9.899 4.172,9.576 3.828,9.538L3.757,9.534C3.067,9.535 2.66,10.472 2.444,10.992C2.142,11.719 1.988,12.507 2.018,13.293C2.033,13.659 2.092,14.173 2.438,14.386C2.746,14.575 3.185,14.45 3.451,14.24C3.716,14.031 3.93,13.669 4.02,13.339C4.033,13.293 4.033,13.258 4.021,13.241C4.015,13.233 4.003,13.229 3.989,13.226L3.485,13.222C3.461,13.222 3.436,13.216 3.414,13.206C3.392,13.196 3.372,13.181 3.356,13.162C3.344,13.148 3.335,13.13 3.331,13.112C3.327,13.093 3.327,13.074 3.331,13.056L3.647,11.682C3.663,11.611 3.726,11.558 3.804,11.548L3.804,11.545L6.839,11.545C6.846,11.545 6.854,11.545 6.86,11.546C6.939,11.556 6.995,11.63 6.994,11.71L6.994,11.714L6.678,13.085C6.661,13.163 6.583,13.22 6.494,13.22L6.113,13.22C6.1,13.22 6.086,13.225 6.075,13.233C6.064,13.241 6.056,13.253 6.052,13.266C5.7,14.46 5.223,15.282 4.594,15.775C4.058,16.195 3.399,16.391 2.517,16.391C1.725,16.391 1.191,16.136 0.738,15.633C0.14,14.967 -0.107,13.879 0.043,12.566C0.313,10.103 1.589,7.618 4.047,7.618ZM21.016,7.75C23.026,7.75 24.03,8.662 23.999,10.461C23.962,12.569 22.678,14.119 20.745,14.477C20.47,14.527 20.191,14.547 19.912,14.545L18.978,14.541C18.963,14.541 18.948,14.547 18.937,14.558C18.926,14.568 18.92,14.583 18.92,14.598C18.92,14.608 18.922,14.618 18.928,14.627C18.933,14.636 18.941,14.643 18.95,14.648L19.744,15.062C19.809,15.096 19.835,15.153 19.82,15.226C19.815,15.249 19.618,16.139 19.613,16.159C19.596,16.237 19.533,16.282 19.442,16.282L17.739,16.282C17.715,16.282 17.69,16.277 17.668,16.267C17.646,16.257 17.626,16.241 17.61,16.223C17.598,16.208 17.589,16.191 17.585,16.173C17.58,16.155 17.581,16.135 17.585,16.116L19.481,7.875C19.5,7.789 19.581,7.751 19.653,7.751L21.016,7.75ZM17.273,7.762C17.292,7.77 17.31,7.781 17.324,7.795C17.338,7.81 17.351,7.828 17.358,7.847C17.366,7.866 17.369,7.886 17.369,7.906L17.358,16.119C17.361,16.138 17.36,16.158 17.355,16.177C17.35,16.196 17.34,16.213 17.328,16.228C17.313,16.245 17.295,16.259 17.274,16.268C17.254,16.277 17.232,16.282 17.21,16.281L15.397,16.281C15.377,16.282 15.356,16.277 15.337,16.27C15.318,16.262 15.3,16.25 15.286,16.236C15.272,16.221 15.26,16.204 15.253,16.185C15.245,16.166 15.241,16.146 15.241,16.125L15.28,15.328C15.282,15.241 15.28,15.217 15.229,15.211L15.161,15.209L13.447,15.209C13.323,15.209 13.314,15.22 13.27,15.334L12.914,16.191C12.882,16.252 12.818,16.281 12.722,16.281L10.927,16.281C10.818,16.281 10.74,16.173 10.781,16.072L14.499,7.873C14.524,7.824 14.562,7.75 14.648,7.75L17.214,7.75C17.234,7.75 17.254,7.754 17.273,7.762ZM15.5,9.985C15.492,9.953 15.466,9.956 15.445,9.998C15.43,10.028 15.416,10.06 15.405,10.091L14.121,13.274C14.114,13.294 14.109,13.31 14.105,13.322C14.104,13.328 14.103,13.335 14.104,13.341C14.105,13.347 14.108,13.353 14.111,13.358C14.115,13.363 14.12,13.367 14.126,13.37C14.131,13.373 14.137,13.376 14.143,13.376L15.215,13.39C15.334,13.38 15.34,13.374 15.352,13.253C15.354,13.21 15.506,10.022 15.5,9.985ZM20.112,9.582C20.097,9.582 20.083,9.588 20.072,9.599C20.061,9.609 20.055,9.624 20.054,9.639C20.054,9.649 20.057,9.659 20.062,9.668C20.068,9.677 20.075,9.685 20.084,9.69C20.097,9.697 20.869,10.104 20.926,10.135C20.968,10.158 20.969,10.198 20.955,10.267C20.948,10.298 20.415,12.642 20.416,12.644C20.419,12.647 20.435,12.655 20.515,12.655L20.551,12.655C21.446,12.619 21.934,11.561 21.952,10.534C21.961,9.979 21.772,9.638 21.429,9.588L21.358,9.582L20.112,9.582Z\"/></svg>",
+    "Three.js": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z\"/></svg>",
+    "Remotion": "<svg viewBox=\"0 0 410 425\" aria-hidden=\"true\"><path fill=\"#0B84F3\" d=\"M116.44 45.697C109.454 46.0762 103.824 47.1846 98.1503 49.3432C95.3208 50.4079 90.6828 52.7269 88.1304 54.3313C77.4543 61.0258 69.3159 71.0894 65.0717 82.8011C64.2257 85.1201 61.9359 92.5146 60.4628 97.6048C50.6472 131.631 45.0757 168.838 43.8798 208.217C43.6901 214.488 43.6901 229.423 43.8798 235.593C44.6819 261.7 47.1759 285.269 51.6973 309.305C53.535 319.033 56.4811 332.101 58.1876 338.037C61.6734 350.099 68.7908 360.367 78.9128 367.893C85.6948 372.939 93.3956 376.323 101.928 377.986C106.041 378.788 111.466 379.152 115.463 378.89C120.99 378.525 131.958 377.052 140.87 375.462C181.036 368.301 218.141 355.481 251.788 337.133C273.097 325.509 291.313 312.922 308.888 297.652C326.405 282.454 341.34 266.105 354.481 247.757C357.529 243.512 359.06 241.033 360.592 237.912C364.53 229.861 366.382 221.854 366.367 212.899C366.367 204.556 364.792 197.147 361.394 189.563C359.76 185.902 358.2 183.277 354.699 178.289C341.806 159.926 327.498 143.927 310.055 128.379C283.014 104.285 250.898 84.5221 215.034 69.8934C207.26 66.7285 199.603 63.9427 190.385 60.9237C170.871 54.55 146.718 49.0224 126.285 46.2658C123.076 45.8282 118.715 45.5803 116.44 45.697Z\" fill-opacity=\"0.2\"/><path fill=\"#0B84F3\" d=\"M92.3905 0.603638C83.5124 1.08554 76.358 2.49417 69.1481 5.2373C65.5523 6.59033 59.6583 9.53735 56.4148 11.5762C42.8474 20.0836 32.5051 32.8724 27.1115 47.7558C26.0365 50.7028 23.1266 60.0998 21.2546 66.5684C8.78078 109.81 1.70055 157.092 0.180713 207.135C-0.0602375 215.105 -0.0602375 234.084 0.180713 241.925C1.20012 275.102 4.36954 305.053 10.1153 335.599C12.4506 347.961 16.1946 364.568 18.3632 372.112C22.793 387.44 31.8379 400.488 44.7009 410.052C53.3195 416.465 63.1058 420.765 73.9485 422.878C79.1753 423.897 86.0702 424.361 91.1487 424.027C98.1733 423.564 112.111 421.692 123.436 419.672C174.48 410.571 221.632 394.279 264.392 370.963C291.471 356.19 314.621 340.195 336.955 320.789C359.215 301.476 378.194 280.699 394.894 257.382C398.768 251.989 400.714 248.838 402.66 244.872C407.665 234.64 410.018 224.465 410 213.085C410 202.483 407.998 193.067 403.68 183.429C401.604 178.777 399.62 175.441 395.172 169.102C378.788 145.767 360.605 125.434 338.438 105.676C304.074 75.0573 263.261 49.9428 217.685 31.3526C207.806 27.3306 198.075 23.7905 186.361 19.9538C161.562 11.8542 130.868 4.82956 104.901 1.32651C100.824 0.770477 95.2819 0.455353 92.3905 0.603638Z\" fill-opacity=\"0.1\"/><path fill=\"#0B84F3\" d=\"M141.332 92.4681C136.307 92.7408 132.259 93.5379 128.179 95.0902C126.144 95.8559 122.809 97.5236 120.973 98.6774C113.295 103.492 107.443 110.729 104.391 119.151C103.782 120.819 102.136 126.137 101.076 129.797C94.0174 154.267 90.0107 181.023 89.1506 209.343C89.0143 213.853 89.0143 224.593 89.1506 229.03C89.7275 247.804 91.5211 264.754 94.7725 282.039C96.0941 289.035 98.2128 298.433 99.44 302.702C101.947 311.376 107.065 318.76 114.344 324.172C119.221 327.801 124.759 330.235 130.895 331.43C133.853 332.007 137.755 332.269 140.629 332.081C144.604 331.818 152.491 330.759 158.9 329.616C187.786 324.466 214.469 315.246 238.666 302.052C253.99 293.692 267.09 284.641 279.729 273.659C292.326 262.73 303.066 250.972 312.516 237.777C314.708 234.725 315.81 232.942 316.911 230.698C319.743 224.908 321.075 219.15 321.064 212.71C321.064 206.71 319.932 201.382 317.488 195.928C316.313 193.295 315.191 191.407 312.674 187.82C303.402 174.615 293.112 163.109 280.568 151.928C261.122 134.601 238.026 120.389 212.235 109.869C206.644 107.593 201.138 105.589 194.509 103.418C180.475 98.8347 163.106 94.8595 148.411 92.8771C146.104 92.5625 142.968 92.3842 141.332 92.4681Z\"/></svg>",
+    "Lenis": "<img class=\"tool-img\" src=\"assets/tools/lenis.png\" alt=\"\" width=\"22\" height=\"22\">",
+    "Vercel": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"m12 1.608 12 20.784H0Z\"/></svg>"
+  };
+  document.getElementById("track").innerHTML = [...Object.entries(TOOLS), ...Object.entries(TOOLS)]
+    .map(([name, icon]) => `<span>${icon}${esc(name)}</span>`).join("");
 
   const ICONS = {
     site: '<rect x="4" y="7" width="32" height="26" rx="3"/><path d="M4 14h32M9 10.5h.01M13 10.5h.01"/><path d="M10 21h12M10 26h8"/>',
@@ -35,6 +50,43 @@
   };
   const SERVICES = ["site", "app", "business", "automation", "ai", "care"];
   const STEPS = ["discover", "design", "build", "launch"]; // icons follow the moon phases
+  const STEP_PHASE = [0.16, 0.5, 0.78, 1]; // crescent, first quarter, gibbous, full
+
+  /** Lit part of a waxing moon (lit from the right): phase 0 is new, 0.5 half, 1 full. */
+  const moonPath = (cx, cy, r, phase) => {
+    const p = Math.min(1, Math.max(0, phase));
+    if (p <= 0.001) return "";
+    if (p >= 0.999) return `M${cx} ${cy - r}A${r} ${r} 0 1 1 ${cx} ${cy + r}A${r} ${r} 0 1 1 ${cx} ${cy - r}Z`;
+    const rx = (r * Math.abs(1 - 2 * p)).toFixed(2);
+    return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${p < 0.5 ? 0 : 1} ${cx} ${cy - r}Z`;
+  };
+
+  // ---- Process: the moon waxes through the steps --------------------------
+  // progress runs 0 to 1 over the four steps; the big moon follows it, each step lights up when reached.
+  let processT = reduced ? 1 : 0;
+  const paintProcess = () => {
+    const lit = document.getElementById("process-lit");
+    if (!lit) return;
+    lit.setAttribute("d", moonPath(60, 60, 38, 0.04 + processT * 0.96));
+    document.getElementById("process").style.setProperty("--full", String(Math.max(0, processT - 0.85) / 0.15));
+    document.getElementById("steps-fill").style.transform = `scaleX(${processT})`;
+    document.querySelectorAll("#steps li").forEach((li, i) => li.classList.toggle("on", processT >= i / STEPS.length + 0.02));
+  };
+  const playProcess = () => {
+    const start = performance.now();
+    const DURATION = 4200;
+    const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+    const tick = (now) => {
+      if (!processPlaying) return;
+      const x = Math.min(1, (now - start) / DURATION);
+      processT = ease(x);
+      paintProcess();
+      if (x < 1) requestAnimationFrame(tick); else processPlaying = false;
+    };
+    processPlaying = true;
+    requestAnimationFrame(tick);
+  };
+  let processPlaying = false;
 
   // ---- Renderers --------------------------------------------------------
   const grid = document.getElementById("grid");
@@ -68,13 +120,11 @@
       const status = p.status ? t(`p.${p.slug}.status`, p.status) : "";
       return `
       <article class="card${p.url ? " linked" : ""}${animateCards && !seenCards.has(p.slug) ? " enter" : ""}" data-cat="${esc(p.category)}" data-slug="${esc(p.slug)}" id="project-${esc(p.slug)}"${filter !== "all" && p.category !== filter ? " hidden" : ""}>
-        <div class="cover" style="aspect-ratio: ${Number(p.cover.width) || 1600} / ${Number(p.cover.height) || 1000}"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt || p.name)}" loading="lazy" width="${Number(p.cover.width) || 1600}" height="${Number(p.cover.height) || 1000}">${status ? `<span class="badge">${esc(status)}</span>` : ""}</div>
+        <div class="cover" style="aspect-ratio: ${Number(p.cover.width) || 1600} / ${Number(p.cover.height) || 1000}"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt || p.name)}" loading="lazy" width="${Number(p.cover.width) || 1600}" height="${Number(p.cover.height) || 1000}">${status ? `<span class="badge">${esc(status)}</span>` : ""}${p.url ? `<span class="visit" aria-hidden="true">${esc(t("work.visit"))}<svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>` : ""}</div>
         <div class="info">
-          <div class="meta"><span>${esc(t(`p.${p.slug}.client`, p.client))}</span><span>${esc(p.year)}</span></div>
           <h3>${p.url ? `<a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(`${p.name}, ${t("work.visit")} (${t("work.newtab")})`)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+          <div class="meta"><span>${esc(t(`p.${p.slug}.client`, p.client))}</span><span>${esc(p.year)}</span></div>
           <p>${esc(t(`p.${p.slug}.summary`, p.summary))}</p>
-          <ul class="stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-          ${p.url ? `<span class="visit" aria-hidden="true">${esc(t("work.visit"))}<svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>` : ""}
         </div>
       </article>`;
     }).join("");
@@ -85,12 +135,23 @@
   // Masonry: never more columns than visible projects, so two projects do not leave an empty third column.
   const fitColumns = () => {
     const visible = grid.querySelectorAll(".card:not([hidden])").length;
-    grid.style.setProperty("--cols", String(Math.max(1, Math.min(3, visible))));
+    grid.style.setProperty("--cols", String(Math.max(1, Math.min(4, visible))));
   };
 
   // ---- Featured carousel ------------------------------------------------
   // The ring is painted on a canvas (decorative); the caption under it is the accessible, translated content.
   const PROJECTS = window.PROJECTS || [];
+
+  // ---- Hero orbits --------------------------------------------------------
+  // Projects are spread evenly around the moon, alternating between the inner and the outer orbit,
+  // and turn together, so neighbours keep their distance. A negative delay sets each start angle.
+  const ORBIT_R = ["47.7cqi", "38.7cqi"];
+  const ORBIT_S = 96;
+  document.getElementById("orbiters").innerHTML = PROJECTS.map((p, i) => {
+    const deg = (360 * i) / PROJECTS.length;
+    const style = `--r:${ORBIT_R[i % 2]};--a:${deg}deg;animation-duration:${ORBIT_S}s;animation-delay:${(-ORBIT_S * deg) / 360}s`;
+    return `<span class="orbiter" style="${style}"><i style="background:${esc(p.glow || "#ff5b3a")}"></i><span>${esc(p.short || p.name)}</span></span>`;
+  }).join("");
   const featureEl = document.getElementById("feature");
   const warpEl = document.getElementById("warp");
   let carousel = null;
@@ -166,16 +227,19 @@
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#eeeae1";
-    ctx.font = `500 22px ${display}`;
-    ctx.fillText(p.name, 16, 40, 180);
+    // The name is set as large as fits beside the year (30 card units, down to 18 for long names).
+    let size = 30;
+    ctx.font = `500 ${size}px ${display}`;
+    while (size > 18 && ctx.measureText(p.name).width > 190) ctx.font = `500 ${--size}px ${display}`;
+    ctx.fillText(p.name, 16, 44, 190);
     ctx.fillStyle = "rgba(238, 234, 225, .68)";
     ctx.font = `400 10px ${body}`;
-    ctx.fillText(t(`p.${p.slug}.client`, p.client), 16, 58, 224);
+    ctx.fillText(t(`p.${p.slug}.client`, p.client), 16, 63, 224);
     ctx.textAlign = "right";
-    ctx.fillText(String(p.year), 240, 40);
+    ctx.fillText(String(p.year), 240, 44);
     ctx.textAlign = "left";
 
-    const x = 12, y = 74, w = 232, h = 145;
+    const x = 12, y = 78, w = 232, h = 145;
     ctx.save();
     ctx.shadowColor = "rgba(0, 0, 0, .6)";
     ctx.shadowBlur = 16 * k;
@@ -198,7 +262,7 @@
 
     ctx.fillStyle = "rgba(238, 234, 225, .72)";
     ctx.font = `400 9.5px ${body}`;
-    ctx.fillText(p.stack.slice(0, 4).join("  ·  "), 16, 246, 224);
+    ctx.fillText(p.stack.slice(0, 4).join("  ·  "), 16, 250, 224);
 
     if (p.url) {
       ctx.fillStyle = "#ff5b3a";
@@ -254,7 +318,10 @@
   };
 
   const renderSteps = () => {
-    document.getElementById("steps").innerHTML = STEPS.map((k) => `<li class="${reveal ? "rise in" : ""}"><h3>${esc(t(`step.${k}.t`))}</h3><p>${esc(t(`step.${k}.d`))}</p></li>`).join("");
+    document.getElementById("steps").innerHTML = STEPS.map((k, i) => `<li class="${reveal ? "rise in" : ""}">
+      <svg class="step-moon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="${moonPath(20, 20, 15, STEP_PHASE[i])}"/></svg>
+      <h3>${esc(t(`step.${k}.t`))}</h3><p>${esc(t(`step.${k}.d`))}</p></li>`).join("");
+    paintProcess();
   };
 
   const applyStatic = () => {
@@ -282,8 +349,7 @@
   const fill = (key, vars) => t(key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
   document.querySelectorAll(".plan-cta").forEach((btn) => btn.addEventListener("click", () => {
-    const radio = quote.querySelector(`input[name="type"][value="${btn.dataset.plan}"]`);
-    if (radio) radio.checked = true;
+    quote.elements.type.value = btn.dataset.plan;
     quote.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     quote.elements.msg.focus({ preventScroll: true });
   }));
@@ -291,13 +357,13 @@
   quote.addEventListener("input", (e) => { if (e.target.matches("[aria-invalid]")) e.target.removeAttribute("aria-invalid"); });
   quote.addEventListener("submit", (e) => {
     e.preventDefault();
-    const { name, msg, consent } = quote.elements;
+    const { name, msg } = quote.elements;
     const missing = [name, msg].filter((f) => !f.value.trim());
     [name, msg].forEach((f) => (missing.includes(f) ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid")));
-    if (missing.length || !consent.checked) {
+    if (missing.length) {
       quoteError.textContent = t("quote.error");
       quoteError.hidden = false;
-      (missing[0] || consent).focus();
+      missing[0].focus();
       return;
     }
     quoteError.hidden = true;
@@ -313,8 +379,13 @@
   const langBtn = document.getElementById("lang-btn");
   const langList = document.getElementById("lang-list");
   const langCurrent = document.getElementById("lang-current");
+  const langFlag = document.getElementById("lang-flag");
+  // One country flag per language (circle-flags, MIT): the country with the most speakers of it,
+  // except Spanish, which shows Colombia, the studio's home.
+  const FLAGS = { en: "us", zh: "cn", hi: "in", es: "co", ar: "sa", fr: "fr", bn: "bd", pt: "br", ru: "ru", id: "id" };
+  const flagSrc = (code) => `assets/flags/${FLAGS[code] || "us"}.svg`;
   langList.innerHTML = I18N.languages.map((l) =>
-    `<li role="option" id="lang-${esc(l.code)}" data-code="${esc(l.code)}" lang="${esc(l.code)}" tabindex="-1"><bdi>${esc(l.name)}</bdi></li>`).join("");
+    `<li role="option" id="lang-${esc(l.code)}" data-code="${esc(l.code)}" lang="${esc(l.code)}" tabindex="-1"><img class="flag" src="${flagSrc(l.code)}" alt="" width="20" height="20"><bdi>${esc(l.name)}</bdi></li>`).join("");
   const options = [...langList.querySelectorAll("[role=option]")];
 
   const setLang = (code, persist) => {
@@ -324,6 +395,7 @@
     root.lang = lang;
     root.dir = meta?.dir === "rtl" ? "rtl" : "ltr";
     langCurrent.textContent = meta?.name || lang;
+    langFlag.src = flagSrc(lang);
     options.forEach((o) => o.setAttribute("aria-selected", String(o.dataset.code === lang)));
     if (persist) { try { localStorage.setItem(LANG_KEY, lang); } catch {} }
     applyStatic();
@@ -389,6 +461,14 @@
   }
   reveal = true;
   initCarousel();
+
+  // Replay the moon phases every time the process section comes back into view.
+  if (!reduced && "IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) playProcess();
+      else { processPlaying = false; processT = 0; paintProcess(); }
+    }, { threshold: 0.25 }).observe(document.getElementById("process")); // low enough for phones, where the section is taller than the screen
+  } else paintProcess();
 
   // ---- Starfield --------------------------------------------------------
   const canvas = document.getElementById("stars");

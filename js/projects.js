@@ -1,6 +1,7 @@
 // Portfolio data. Add a project by appending an object to this array.
 // Translatable fields (client, summary, status) live in js/i18n.js under "p.<slug>.*";
 // the English values here are the fallback.
+// short: optional shorter name for the hero orbit.
 // url: live site; the whole card links to it. Leave null while a project is not published.
 // glow: colour this project casts on the featured carousel. cover.width/height: real image size, so tall
 // full-page screenshots keep their shape in the "All projects" masonry.
@@ -106,6 +107,7 @@ window.PROJECTS = [
   {
     slug: "concejo",
     name: "SIMI · Concejo de Medellín",
+    short: "SIMI Medellín", // label on the hero orbit, where the full name is too long
     client: "Medellín City Council",
     category: "website",
     year: 2025,
@@ -148,6 +150,7 @@ window.PROJECTS = [
   {
     slug: "panzerottis",
     name: "Panzerottis el Rey",
+    short: "Panzerottis",
     client: "Italian restaurant",
     category: "platform",
     year: 2025,

@@ -43,7 +43,7 @@
     </a>
     <div class="lang">
       <button class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" data-i18n-aria="lang.label" aria-label="Language">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <img class="flag" id="lang-flag" src="assets/flags/us.svg" alt="" width="20" height="20">
         <span id="lang-current">English</span>
       </button>
       <ul class="lang-list" id="lang-list" role="listbox" hidden></ul>
@@ -53,7 +53,7 @@
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#process" data-i18n="nav.process">Process</a>
-      <a href="#studio" data-i18n="nav.studio">Studio</a>
+      <a href="#purpose" data-i18n="nav.studio">Studio</a>
       <a class="cta" href="#contact" data-i18n="nav.cta">Start a project</a>
     </nav>
   </header>
@@ -64,7 +64,7 @@
       <div class="hero-copy">
         <p class="kicker" data-i18n="hero.kicker">Software development studio</p>
         <h1 data-i18n="hero.title">Software that feels crafted, not assembled.</h1>
-        <p class="lead" data-i18n="hero.lead">Luna Technologies designs and builds websites, apps, automations and business software: tools to manage your time, your finances and whatever your operation needs. If software can solve it, we build it.</p>
+        <p class="lead" data-i18n="hero.lead">Websites, apps and custom software, designed and built for your business.</p>
         <div class="actions">
           <a class="btn primary" href="#work" data-i18n="hero.see">See our work</a>
           <a class="btn ghost" href="#contact" data-i18n="hero.talk">Talk to us</a>
@@ -143,10 +143,8 @@
           </g>
           <circle cx="300" cy="300" r="170" fill="none" stroke="#fffaf0" stroke-opacity=".08" stroke-width="1.5"/>
         </svg>
-        <figcaption class="orbiters">
-          <span class="orbiter o1"><i></i>CONTRA/LUZ</span>
-          <span class="orbiter o2"><i></i>LauDesign</span>
-        </figcaption>
+        <!-- Every project orbits the moon; main.js fills this from js/projects.js. -->
+        <figcaption class="orbiters" id="orbiters"></figcaption>
       </figure>
     </section>
 
@@ -192,22 +190,21 @@
       <div class="svc-grid" id="services-list"></div>
     </section>
 
+    <!-- The moon waxes from new to full as the line runs through the four steps; it replays each time the section comes into view. -->
     <section class="band process" id="process">
-      <h2 data-i18n="process.title">How a project moves</h2>
-      <ol class="steps" id="steps"></ol>
-    </section>
-
-    <section class="band studio" id="studio">
-      <div class="studio-copy">
-        <h2 data-i18n="studio.title">A small studio with a clear orbit.</h2>
-        <p data-i18n="studio.p1">We keep teams small so the people who design your product are the people who build it. That means fewer handoffs, faster decisions and details that survive all the way to launch.</p>
-        <p data-i18n="studio.p2">We work in modern, well-supported tools and hand over code your team can keep growing.</p>
+      <div class="process-head">
+        <h2 data-i18n="process.title">How a project moves</h2>
+        <svg class="process-moon" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="process-glow"><stop offset=".55" stop-color="#f3ecdf" stop-opacity=".28"/><stop offset="1" stop-color="#f3ecdf" stop-opacity="0"/></radialGradient></defs>
+          <circle class="moon-glow" cx="60" cy="60" r="60" fill="url(#process-glow)"/>
+          <circle cx="60" cy="60" r="38" fill="#141924" stroke="#f3ecdf" stroke-opacity=".22"/>
+          <path class="moon-lit" id="process-lit" fill="#f3ecdf" d=""/>
+        </svg>
       </div>
-      <ul class="principles">
-        <li><strong data-i18n="pr1.t">One idea per product.</strong> <span data-i18n="pr1.d">A clear purpose you can name in a sentence, carried through every screen, flow and line of code.</span></li>
-        <li><strong data-i18n="pr2.t">Speed is design.</strong> <span data-i18n="pr2.d">Light code, quick screens and software that still works on a slow phone or an old laptop.</span></li>
-        <li><strong data-i18n="pr3.t">Yours to keep.</strong> <span data-i18n="pr3.d">Clean code, simple content editing and documentation at handover.</span></li>
-      </ul>
+      <div class="steps-wrap">
+        <div class="steps-track" aria-hidden="true"><span class="steps-fill" id="steps-fill"></span></div>
+        <ol class="steps" id="steps"></ol>
+      </div>
     </section>
 
     <section class="band purpose" id="purpose" aria-labelledby="purpose-title">
@@ -230,16 +227,27 @@
       <h2 id="contact-title" data-i18n="contact.title">Have a project in mind?</h2>
       <p data-i18n="contact.text">Tell us what you are building and where you want it to go. We will come back with questions, a rough plan and an honest estimate.</p>
 
-      <!-- Squishy quote cards (vanilla port of a framer-motion pricing card): hover or focus squeezes the shapes behind the text. -->
+      <!-- Quote cards (squishy hover from a framer-motion pricing card); each background is a night-sky motif. -->
       <div class="plans">
         <article class="plan plan-site">
           <span class="plan-tag" data-i18n="plan.site.tag">To sell</span>
           <h3 class="plan-name" data-i18n="plan.site.name">Business website</h3>
           <p data-i18n="plan.site.desc">A site that explains what you offer, earns trust and turns visits into customers.</p>
           <button class="plan-cta" type="button" data-plan="site" data-i18n="plan.cta">Get a quote</button>
-          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
-            <circle class="s1" cx="160.5" cy="114.5" r="101.5" fill="rgb(0 0 0 / .2)"/>
-            <ellipse class="s2" cx="160.5" cy="265.5" rx="101.5" ry="43.5" fill="rgb(0 0 0 / .2)"/>
+          <!-- A crescent moon with an orbiting satellite: hover waxes the moon and sends the satellite round. -->
+          <svg class="plan-bg" viewBox="0 0 320 384" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="pb-site-glow"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <mask id="pb-site-phase"><rect width="320" height="384" fill="#fff"/><circle class="phase" cx="240" cy="248" r="64" fill="#000"/></mask>
+            </defs>
+            <circle cx="270" cy="262" r="150" fill="url(#pb-site-glow)"/>
+            <circle cx="270" cy="262" r="64" fill="#fff" fill-opacity=".08"/>
+            <circle cx="270" cy="262" r="64" fill="#fff8ec" fill-opacity=".88" mask="url(#pb-site-phase)"/>
+            <circle cx="270" cy="262" r="98" fill="none" stroke="#fff" stroke-opacity=".38" stroke-dasharray="2 6"/>
+            <g class="spin" style="--cx: 270px; --cy: 262px; --t: 9s"><circle cx="172" cy="262" r="5" fill="#fff"/></g>
+            <circle class="star" cx="232" cy="64" r="1.6" fill="#fff"/>
+            <circle class="star" cx="286" cy="118" r="1.1" fill="#fff" style="--d: -1.2s"/>
+            <circle class="star" cx="60" cy="236" r="1.2" fill="#fff" style="--d: -2.1s"/>
           </svg>
         </article>
         <article class="plan plan-folio">
@@ -247,9 +255,26 @@
           <h3 class="plan-name" data-i18n="plan.folio.name">Portfolio website</h3>
           <p data-i18n="plan.folio.desc">Your work at its best: projects, story and a clear way to hire you.</p>
           <button class="plan-cta" type="button" data-plan="folio" data-i18n="plan.cta">Get a quote</button>
-          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
-            <rect class="s1" x="14" width="153" height="153" rx="15" fill="rgb(0 0 0 / .2)"/>
-            <rect class="s2" x="155" width="153" height="153" rx="15" fill="rgb(0 0 0 / .2)"/>
+          <!-- A constellation, the studio's way of saying "your work, connected": hover draws its lines again. -->
+          <svg class="plan-bg" viewBox="0 0 320 384" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="pb-folio-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <polyline class="const-line" pathLength="1" points="34,268 92,226 158,248 222,196 290,232 252,300 176,312 158,248" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.1" stroke-linejoin="round"/>
+            <line class="const-line" pathLength="1" x1="222" y1="196" x2="282" y2="176" stroke="#fff" stroke-opacity=".42" stroke-width="1.1"/>
+            <g fill="#fff">
+              <g filter="url(#pb-folio-glow)" opacity=".8"><circle cx="222" cy="196" r="5"/><circle cx="92" cy="226" r="4"/><circle cx="252" cy="300" r="4"/></g>
+              <circle class="star" cx="34" cy="268" r="2.4"/>
+              <circle class="star" cx="92" cy="226" r="3.4" style="--d: -.6s"/>
+              <circle class="star" cx="158" cy="248" r="2.6" style="--d: -1.4s"/>
+              <circle class="star" cx="222" cy="196" r="4.2" style="--d: -2s"/>
+              <circle class="star" cx="290" cy="232" r="2.4" style="--d: -.9s"/>
+              <circle class="star" cx="252" cy="300" r="3.4" style="--d: -2.6s"/>
+              <circle class="star" cx="176" cy="312" r="2.2" style="--d: -1.8s"/>
+              <circle class="star" cx="282" cy="176" r="2" style="--d: -.3s"/>
+              <circle class="star" cx="270" cy="70" r="1.2" style="--d: -1.1s"/>
+              <circle class="star" cx="40" cy="200" r="1" style="--d: -2.3s"/>
+            </g>
           </svg>
         </article>
         <article class="plan plan-auto">
@@ -257,10 +282,21 @@
           <h3 class="plan-name" data-i18n="plan.auto.name">Automation</h3>
           <p data-i18n="plan.auto.desc">Repetitive tasks, reports and tools connected so they run without you.</p>
           <button class="plan-cta" type="button" data-plan="auto" data-i18n="plan.cta">Get a quote</button>
-          <svg class="plan-bg" viewBox="0 0 320 384" aria-hidden="true" focusable="false">
-            <path class="s3" d="M148.893 157.531C154.751 151.673 164.249 151.673 170.107 157.531L267.393 254.818C273.251 260.676 273.251 270.173 267.393 276.031L218.75 324.674C186.027 357.397 132.973 357.397 100.25 324.674L51.6068 276.031C45.7489 270.173 45.7489 260.676 51.6068 254.818L148.893 157.531Z" fill="rgb(0 0 0 / .2)"/>
-            <path class="s2" d="M148.893 99.069C154.751 93.2111 164.249 93.2111 170.107 99.069L267.393 196.356C273.251 202.213 273.251 211.711 267.393 217.569L218.75 266.212C186.027 298.935 132.973 298.935 100.25 266.212L51.6068 217.569C45.7489 211.711 45.7489 202.213 51.6068 196.356L148.893 99.069Z" fill="rgb(0 0 0 / .2)"/>
-            <path class="s1" d="M148.893 40.6066C154.751 34.7487 164.249 34.7487 170.107 40.6066L267.393 137.893C273.251 143.751 273.251 153.249 267.393 159.106L218.75 207.75C186.027 240.473 132.973 240.473 100.25 207.75L51.6068 159.106C45.7489 153.249 45.7489 143.751 51.6068 137.893L148.893 40.6066Z" fill="rgb(0 0 0 / .2)"/>
+          <!-- Concentric orbits that keep turning on their own. -->
+          <svg class="plan-bg" viewBox="0 0 320 384" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="pb-auto-core"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="262" cy="300" r="64" fill="url(#pb-auto-core)"/>
+            <circle cx="262" cy="300" r="8" fill="#fff"/>
+            <circle cx="262" cy="300" r="62" fill="none" stroke="#fff" stroke-opacity=".4"/>
+            <circle cx="262" cy="300" r="108" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 6"/>
+            <circle cx="262" cy="300" r="140" fill="none" stroke="#fff" stroke-opacity=".22"/>
+            <g class="spin always" style="--cx: 262px; --cy: 300px; --t: 14s"><circle cx="200" cy="300" r="5" fill="#fff"/></g>
+            <g class="spin always" style="--cx: 262px; --cy: 300px; --t: 26s"><circle cx="262" cy="192" r="4" fill="#fff"/><circle cx="262" cy="408" r="3" fill="#fff" fill-opacity=".7"/></g>
+            <g class="spin always" style="--cx: 262px; --cy: 300px; --t: 44s"><circle cx="122" cy="300" r="4.5" fill="#fff"/></g>
+            <circle class="star" cx="60" cy="210" r="1.2" fill="#fff" style="--d: -1.5s"/>
+            <circle class="star" cx="40" cy="250" r="1" fill="#fff" style="--d: -.4s"/>
           </svg>
         </article>
       </div>
@@ -271,25 +307,14 @@
       <!-- No backend: the form writes the message and hands it to the visitor's own WhatsApp or Gmail. -->
       <form class="quote" id="quote" novalidate>
         <h2 id="quote-title" data-i18n="quote.title">Tell us what you need</h2>
-        <fieldset class="quote-types">
-          <legend data-i18n="quote.type">What do you want to build?</legend>
-          <label class="type-chip"><input type="radio" name="type" value="site" checked><span data-i18n="plan.site.name">Business website</span></label>
-          <label class="type-chip"><input type="radio" name="type" value="folio"><span data-i18n="plan.folio.name">Portfolio website</span></label>
-          <label class="type-chip"><input type="radio" name="type" value="auto"><span data-i18n="plan.auto.name">Automation</span></label>
-          <label class="type-chip"><input type="radio" name="type" value="other"><span data-i18n="quote.other">Something else</span></label>
-        </fieldset>
+        <!-- The kind of project comes from the plan card the visitor picked above ("other" if none). -->
+        <input type="hidden" name="type" value="other">
         <label class="field"><span data-i18n="quote.name">Your name</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
         <label class="field field-msg"><span data-i18n="quote.msg">Your project</span><textarea name="msg" rows="5" maxlength="1500" required data-i18n-ph="quote.ph" placeholder="What should it do, who is it for, and do you have a date in mind?"></textarea></label>
-        <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="quote.consent">I agree that Luna Technologies may use this information to reply to my request.</span></label>
         <p class="quote-error" id="quote-error" role="alert" hidden></p>
         <div class="quote-send">
           <button class="btn primary" type="submit" value="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 1a4.5 4.5 0 0 1-2.4-2.4l1-1-1-2Z"/></svg><span data-i18n="quote.wa">Send by WhatsApp</span></button>
           <button class="btn ghost" type="submit" value="gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span data-i18n="quote.gmail">Send by Gmail</span></button>
-        </div>
-        <div class="quote-notes">
-          <p class="note" data-i18n="quote.hint">Your WhatsApp or Gmail opens with the message ready. Nothing is sent until you press send.</p>
-          <p class="note"><span data-i18n="quote.alt">Use another email app? Write to</span> <a class="mail-link" href="mailto:hello@lunatechnologies.co">hello@lunatechnologies.co</a></p>
-          <p class="note" data-i18n="contact.note">Sample contact address, replace before launch.</p>
         </div>
       </form>
     </section>
