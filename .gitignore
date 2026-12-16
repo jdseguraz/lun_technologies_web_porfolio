@@ -8,3 +8,7 @@ node_modules/
 # Local agent tooling
 .atl/
 .claude/
+
+# Blender preview still (scripts/blender/moon.py --preview)
+assets/moon/preview.png
+assets/moon/*.blend*

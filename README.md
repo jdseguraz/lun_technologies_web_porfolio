@@ -19,6 +19,7 @@ Open `http://localhost:4321`.
 | Order of services and steps, tools marquee | `js/main.js` (`SERVICES`, `STEPS`, `TOOLS`) |
 | Contact email | `index.html` |
 | Colours and fonts | `css/styles.css` (`:root`) |
+| 3D moon in the hero | `scripts/blender/moon.py` builds the isotipo in Blender and renders `assets/moon/frame-00…40.webp`; re-render with `blender -b -P scripts/blender/moon.py -- --frames` (`--preview` for one still) |
 | Logo | `assets/lun-isotipo.svg`, `assets/lun-wordmark.svg` (web, `currentColor`); originals from Figma in `assets/brand/` |
 
 ### Add a project

@@ -70,6 +70,9 @@
     lit.setAttribute("d", moonPath(60, 60, 38, 0.04 + processT * 0.96));
     document.getElementById("process").style.setProperty("--full", String(Math.max(0, processT - 0.85) / 0.15));
     document.getElementById("steps-fill").style.transform = `scaleX(${processT})`;
+    const head = document.getElementById("steps-head");
+    head.style.insetInlineStart = `${(processT * 100).toFixed(2)}%`;
+    head.style.opacity = processT > 0.001 && processT < 0.999 ? "1" : "0";
     document.querySelectorAll("#steps li").forEach((li, i) => li.classList.toggle("on", processT >= i / STEPS.length + 0.02));
   };
   const playProcess = () => {
@@ -81,12 +84,31 @@
       const x = Math.min(1, (now - start) / DURATION);
       processT = ease(x);
       paintProcess();
-      if (x < 1) requestAnimationFrame(tick); else processPlaying = false;
+      if (x < 1) requestAnimationFrame(tick); else { processPlaying = false; startSpotlight(); }
     };
     processPlaying = true;
     requestAnimationFrame(tick);
   };
   let processPlaying = false;
+  // Once the line is full, a light keeps running along it and a spotlight walks through the steps,
+  // so the section stays alive while it is on screen.
+  let spotTimer = 0, spotIndex = -1;
+  const startSpotlight = () => {
+    const process = document.getElementById("process");
+    process.classList.add("done");
+    const step = () => {
+      const items = document.querySelectorAll("#steps li");
+      spotIndex = (spotIndex + 1) % items.length;
+      items.forEach((li, i) => li.classList.toggle("spot", i === spotIndex));
+    };
+    clearInterval(spotTimer); spotIndex = -1; step();
+    spotTimer = setInterval(step, 2600);
+  };
+  const stopSpotlight = () => {
+    clearInterval(spotTimer); spotTimer = 0;
+    document.getElementById("process").classList.remove("done");
+    document.querySelectorAll("#steps li.spot").forEach((li) => li.classList.remove("spot"));
+  };
 
   // ---- Renderers --------------------------------------------------------
   const grid = document.getElementById("grid");
@@ -142,16 +164,116 @@
   // The ring is painted on a canvas (decorative); the caption under it is the accessible, translated content.
   const PROJECTS = window.PROJECTS || [];
 
-  // ---- Hero orbits --------------------------------------------------------
-  // Projects are spread evenly around the moon, alternating between the inner and the outer orbit,
-  // and turn together, so neighbours keep their distance. A negative delay sets each start angle.
-  const ORBIT_R = ["47.7cqi", "38.7cqi"];
-  const ORBIT_S = 96;
-  document.getElementById("orbiters").innerHTML = PROJECTS.map((p, i) => {
-    const deg = (360 * i) / PROJECTS.length;
-    const style = `--r:${ORBIT_R[i % 2]};--a:${deg}deg;animation-duration:${ORBIT_S}s;animation-delay:${(-ORBIT_S * deg) / 360}s`;
-    return `<span class="orbiter" style="${style}"><i style="background:${esc(p.glow || "#ff5b3a")}"></i><span>${esc(p.short || p.name)}</span></span>`;
+  // ---- Hero orbits: an atom -------------------------------------------------
+  // Three tilted elliptical orbits cross over the moon. Each project rides one of them, passing in
+  // front of the moon (full size, above it) and behind it (smaller, dimmer, under it). Slow enough to read.
+  const RINGS = [
+    { tilt: -32, dir: 1, offset: 0 },
+    { tilt: 32, dir: -1, offset: 0.9 },
+    { tilt: 90, dir: 1, offset: 2.1 }
+  ];
+  const RING_A = 0.43, RING_B = 0.15; // semi-axes, as a share of the figure's width
+  const PERIOD = 55; // seconds per turn
+  const orbitersEl = document.getElementById("orbiters");
+  const perRing = RINGS.map((_, r) => PROJECTS.filter((_, i) => i % RINGS.length === r).length);
+  orbitersEl.innerHTML = PROJECTS.map((p, i) => {
+    const r = i % RINGS.length, k = Math.floor(i / RINGS.length);
+    const phase = (2 * Math.PI * k) / perRing[r] + RINGS[r].offset;
+    return `<span class="orbiter" data-ring="${r}" data-phase="${phase.toFixed(4)}"><i style="background:${esc(p.glow || "#ff5b3a")}"></i><span>${esc(p.short || p.name)}</span></span>`;
   }).join("");
+  const ringXY = (ring, th, a, b) => {
+    const phi = (ring.tilt * Math.PI) / 180, x = a * Math.cos(th), y = b * Math.sin(th);
+    return [x * Math.cos(phi) - y * Math.sin(phi), x * Math.sin(phi) + y * Math.cos(phi)];
+  };
+  // ---- Hero moon: the 3D isotipo ---------------------------------------------
+  // Frames 0..40 turn the logo from -38° to +38°; the pointer's place over the moon picks the angle.
+  {
+    const MOON_FRAMES = 41, MID = (MOON_FRAMES - 1) / 2;
+    const img = document.getElementById("moon-img");
+    const box = document.getElementById("moon3d");
+    const hero = document.querySelector(".hero");
+    const src = (f) => `assets/moon/frame-${String(f).padStart(2, "0")}.webp`;
+    if (img && !reduced) {
+      // Swapping an <img> src blanks it while the next frame decodes, so the <img> gives way to a canvas
+      // that draws decoded frames. Frames decode one at a time, from the middle outwards, after the page
+      // has loaded: decoding all 41 at once stalls rendering for seconds. Until a frame is ready the
+      // nearest ready one stands in.
+      const frames = [];
+      let canvas = null, ctx = null;
+      const order = [MID];
+      for (let d = 1; d <= MID; d++) order.push(MID - d, MID + d);
+      const load = async () => {
+        for (const f of order) {
+          const im = new Image(); im.src = src(f);
+          try { await im.decode(); } catch { continue; }
+          frames[f] = im;
+          if (!canvas) {
+            canvas = document.createElement("canvas");
+            canvas.width = im.naturalWidth; canvas.height = im.naturalHeight;
+            ctx = canvas.getContext("2d");
+            ctx.drawImage(im, 0, 0);
+            img.replaceWith(canvas);
+          }
+          await new Promise((r) => setTimeout(r, 16));
+        }
+      };
+      const nearest = (f) => {
+        for (let d = 0; d < MOON_FRAMES; d++) { if (frames[f - d]) return f - d; if (frames[f + d]) return f + d; }
+        return -1;
+      };
+      if (document.readyState === "complete") load(); else window.addEventListener("load", load, { once: true });
+      // Still unless the mouse is over the moon itself; on leaving it eases back to face front and stops.
+      let target = MID, cur = MID, tilt = 0, tiltTarget = 0, shown = MID, running = false;
+      const wrap = box.parentElement;
+      const MOON_R = 0.36; // the logo's radius, as a share of the figure's width
+      const tick = () => {
+        cur += (target - cur) * 0.09;
+        tilt += (tiltTarget - tilt) * 0.09;
+        const f = ctx ? nearest(Math.max(0, Math.min(MOON_FRAMES - 1, Math.round(cur)))) : -1;
+        if (f >= 0 && f !== shown) { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(frames[f], 0, 0); shown = f; }
+        box.style.setProperty("--tilt", `${tilt.toFixed(2)}deg`);
+        if (Math.abs(target - cur) < 0.02 && Math.abs(tiltTarget - tilt) < 0.02) { running = false; return; }
+        requestAnimationFrame(tick);
+      };
+      const wake = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+      wrap.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = wrap.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / (r.width * MOON_R);
+        const dy = (e.clientY - r.top - r.height / 2) / (r.width * MOON_R);
+        const over = dx * dx + dy * dy <= 1;
+        box.classList.toggle("hover", over);
+        target = over ? MID + dx * MID : MID;
+        tiltTarget = over ? dy * -8 : 0;
+        wake();
+      });
+      wrap.addEventListener("pointerleave", () => { box.classList.remove("hover"); target = MID; tiltTarget = 0; wake(); });
+    }
+  }
+
+  const orbiterEls = [...orbitersEl.children];
+  let wrapW = orbitersEl.offsetWidth;
+  new ResizeObserver(() => { wrapW = orbitersEl.offsetWidth; if (reduced) placeOrbiters(0); }).observe(orbitersEl);
+  const placeOrbiters = (time) => {
+    const a = wrapW * RING_A, b = wrapW * RING_B;
+    orbiterEls.forEach((el) => {
+      const ring = RINGS[el.dataset.ring];
+      const th = Number(el.dataset.phase) + (ring.dir * 2 * Math.PI * time) / PERIOD;
+      const [x, y] = ringXY(ring, th, a, b);
+      const depth = Math.sin(th); // 1 nearest, -1 farthest
+      const near = (depth + 1) / 2;
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.78 + 0.22 * near).toFixed(3)})`;
+      el.style.opacity = (0.45 + 0.55 * near).toFixed(3);
+      el.style.zIndex = depth > 0 ? 3 : 1;
+    });
+  };
+  if (reduced) placeOrbiters(0);
+  else {
+    let heroOn = true, t0 = performance.now();
+    const spin = (now) => { if (heroOn) placeOrbiters((now - t0) / 1000); requestAnimationFrame(spin); };
+    new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; }).observe(orbitersEl);
+    requestAnimationFrame(spin);
+  }
   const featureEl = document.getElementById("feature");
   const warpEl = document.getElementById("warp");
   let carousel = null;
@@ -317,9 +439,41 @@
       <div class="svc${reveal ? " rise in" : ""}"><svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[k]}</svg><h3>${esc(t(`svc.${k}.t`))}</h3><p>${esc(t(`svc.${k}.d`))}</p></div>`).join("");
   };
 
+  // One small animated scene per step, so the idea reads before the text: a lens scans notes, a screen
+  // draws itself and gets clicked, code lines type out and pass, a rocket lifts off the moon. Each plays once its step is reached.
+  const STEP_ART = {
+    discover: `<g class="note"><rect x="16" y="18" width="36" height="24" rx="5"/><path d="M23 27h20M23 33h12"/></g>
+      <g class="note"><rect x="62" y="12" width="36" height="24" rx="5"/><path d="M69 21h20M69 27h14"/></g>
+      <g class="note"><rect x="108" y="22" width="36" height="24" rx="5"/><path d="M115 31h20M115 37h10"/></g>
+      <g class="note"><rect x="52" y="56" width="36" height="24" rx="5"/><path d="M59 65h20M59 71h12"/></g>
+      <g class="found"><path style="animation-delay:.3s" d="M50 14l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path style="animation-delay:1.8s" d="M98 8l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path style="animation-delay:3.3s" d="M146 18l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/><path style="animation-delay:4.8s" d="M90 52l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g>
+      <g class="lens"><circle r="13"/><path d="M9.5 9.5l10 10"/></g>`,
+    design: `<rect class="frame" x="22" y="8" width="116" height="80" rx="7"/>
+      <path class="draw" pathLength="1" d="M22 20h116"/>
+      <rect class="draw" style="animation-delay:.25s" pathLength="1" x="32" y="28" width="44" height="32" rx="3"/>
+      <path class="draw" style="animation-delay:.5s" pathLength="1" d="M86 32h40M86 40h32M86 48h36"/>
+      <rect class="btn-ui" x="86" y="60" width="30" height="12" rx="6"/>
+      <g class="swatch"><circle style="animation-delay:1.3s" cx="38" cy="72" r="4" fill="#ff5b3a"/><circle style="animation-delay:1.5s" cx="49" cy="72" r="4" fill="#f3ecdf"/><circle style="animation-delay:1.7s" cx="60" cy="72" r="4" fill="#5b8cff"/><circle style="animation-delay:1.9s" cx="71" cy="72" r="4" fill="#4ad295"/></g>
+      <path class="cursor" d="M0 0v13l3.5-3.5 3 6 2-1-3-6h5z"/>`,
+    build: `<rect class="frame" x="18" y="8" width="124" height="80" rx="7"/>
+      <circle class="dot" cx="28" cy="17" r="2.2"/><circle class="dot" cx="35" cy="17" r="2.2"/><circle class="dot" cx="42" cy="17" r="2.2"/>
+      <rect class="code" x="30" y="30" width="58" height="5" rx="2.5"/><rect class="code c2" style="animation-delay:.35s" x="38" y="41" width="72" height="5" rx="2.5"/>
+      <rect class="code" style="animation-delay:.7s" x="38" y="52" width="46" height="5" rx="2.5"/><rect class="code c4" style="animation-delay:1.05s" x="30" y="63" width="64" height="5" rx="2.5"/>
+      <rect class="bar-bg" x="30" y="78" width="80" height="3" rx="1.5"/><rect class="bar" x="30" y="78" width="80" height="3" rx="1.5"/>
+      <g class="pass"><circle cx="124" cy="68" r="10"/><path d="M119 68l3.5 3.5 6.5-7"/></g>`,
+    launch: `<g class="spark"><circle cx="30" cy="20" r="1.4"/><circle cx="130" cy="14" r="1.2"/><circle cx="112" cy="42" r="1.4"/><circle cx="44" cy="52" r="1.1"/><circle cx="20" cy="74" r="1.2"/></g>
+      <g class="streak"><path style="animation-delay:0s" d="M40 10v10"/><path style="animation-delay:.35s" d="M120 4v12"/><path style="animation-delay:.7s" d="M58 30v8"/><path style="animation-delay:1.05s" d="M104 26v10"/></g>
+      <path class="ground" d="M10 100a90 26 0 0 1 140 0"/>
+      <g class="smoke"><circle cx="72" cy="90" r="6"/><circle style="animation-delay:.2s" cx="88" cy="90" r="6"/><circle style="animation-delay:.4s" cx="80" cy="93" r="7"/></g>
+      <g class="rocket"><path class="trail" d="M80 66v40"/><path class="flame" d="M75.5 62q4.5 14 9 0z"/>
+        <path class="body" d="M80 34c6 6 8.5 14 8.5 25h-17c0-11 2.5-19 8.5-25z"/><circle class="port" cx="80" cy="48" r="3"/>
+        <path class="body" d="M71.5 52l-6 9h6zM88.5 52l6 9h-6z"/></g>`
+  };
+
   const renderSteps = () => {
     document.getElementById("steps").innerHTML = STEPS.map((k, i) => `<li class="${reveal ? "rise in" : ""}">
-      <svg class="step-moon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="${moonPath(20, 20, 15, STEP_PHASE[i])}"/></svg>
+      <svg class="step-moon" viewBox="0 0 40 40" aria-hidden="true"><circle class="ping" cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="15"/><path d="${moonPath(20, 20, 15, STEP_PHASE[i])}"/></svg>
+      <svg class="vig vig-${k}" viewBox="0 0 160 96" aria-hidden="true" focusable="false">${STEP_ART[k]}</svg>
       <h3>${esc(t(`step.${k}.t`))}</h3><p>${esc(t(`step.${k}.d`))}</p></li>`).join("");
     paintProcess();
   };
@@ -449,7 +603,7 @@
   // ---- First render + reveal on scroll ---------------------------------
   let reveal = false; // after the first reveal pass, re-renders appear already visible
   setLang(lang, false);
-  const rises = document.querySelectorAll(".svc, .steps li, .purpose-card");
+  const rises = document.querySelectorAll(".svc, .steps li");
   rises.forEach((el) => el.classList.add("rise"));
   if (reduced || !("IntersectionObserver" in window)) {
     rises.forEach((el) => el.classList.add("in"));
@@ -466,9 +620,24 @@
   if (!reduced && "IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => {
       if (en.isIntersecting) playProcess();
-      else { processPlaying = false; processT = 0; paintProcess(); }
+      else { processPlaying = false; processT = 0; stopSpotlight(); paintProcess(); }
     }, { threshold: 0.25 }).observe(document.getElementById("process")); // low enough for phones, where the section is taller than the screen
   } else paintProcess();
+
+  // Step scenes lean towards the mouse.
+  const stepsEl = document.getElementById("steps");
+  if (!reduced) {
+    stepsEl.addEventListener("pointermove", (e) => {
+      const vig = e.target.closest?.(".vig");
+      stepsEl.querySelectorAll(".vig.tilt").forEach((v) => { if (v !== vig) { v.classList.remove("tilt"); v.style.removeProperty("--rx"); v.style.removeProperty("--ry"); } });
+      if (!vig) return;
+      const r = vig.getBoundingClientRect();
+      vig.classList.add("tilt");
+      vig.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width) - 0.5) * 18}deg`);
+      vig.style.setProperty("--rx", `${(((e.clientY - r.top) / r.height) - 0.5) * -14}deg`);
+    });
+    stepsEl.addEventListener("pointerleave", () => stepsEl.querySelectorAll(".vig.tilt").forEach((v) => { v.classList.remove("tilt"); v.style.removeProperty("--rx"); v.style.removeProperty("--ry"); }));
+  }
 
   // ---- Starfield --------------------------------------------------------
   const canvas = document.getElementById("stars");
