@@ -20,6 +20,7 @@ Open `http://localhost:4321`.
 | Contact email and WhatsApp | `js/main.js` (`CONTACT`) |
 | Colours and fonts | `css/styles.css` (`:root`) |
 | 3D moon in the hero | `scripts/blender/moon.py` builds the isotipo in Blender and renders `assets/moon/frame-00…40.webp`; re-render with `blender -b -P scripts/blender/moon.py -- --frames` (`--preview` for one still) |
+| Intro animation | `scripts/blender/intro.py` renders the logo assembling itself (`-- --frames --out=<folder>`, `--test` for five stills); encode the PNGs onto `#0a0c11` into `assets/intro/intro.mp4` (1600×900) and `intro-960.mp4` with ffmpeg. Its last frame must stay identical to `frame-20.webp`, which `js/intro.js` swaps in and flies to the hero |
 | Logo | `assets/lun-isotipo.svg`, `assets/lun-wordmark.svg` (web, `currentColor`); originals from Figma in `assets/brand/` |
 
 ### Add a project

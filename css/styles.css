@@ -530,6 +530,24 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
   .lang-btn span { display: none; }
   .lang-btn { padding: 8px 12px; }
 }
+/* ---- Intro ---------------------------------------------------------------------
+   A 3D video of the logo assembling itself (scripts/blender/intro.py), once per visit while html.intro-on is set
+   (index.html, js/intro.js). The video's centre square is the hero render, so --q sizes both the video and the
+   still that takes its place at the end. If the script never runs, the failsafe hides the layer after 8 s. */
+.intro { display: none; }
+.intro-on { overflow: hidden; }
+.intro-on .intro, .intro.leave { --q: min(100vh, 100vw); display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+  background-color: var(--bg); cursor: pointer; animation: intro-failsafe 0s 8s forwards; }
+.intro.leave { pointer-events: none; background-color: transparent; transition: background-color .8s ease .1s; }
+.intro-on .moon img, .intro-on .moon canvas, .intro-on .orbiters { opacity: 0; }
+.intro-video, .intro-img { position: absolute; left: 50%; top: 50%; height: var(--q); translate: -50% -50%; }
+.intro-video { width: calc(var(--q) * 16 / 9); max-width: none; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%); }
+.intro-img { width: var(--q); opacity: 0; transform-origin: 0 0; }
+.intro-skip { position: absolute; bottom: 28px; left: 0; right: 0; margin: 0; text-align: center; font-size: 12px; color: var(--mute); opacity: 0; animation: intro-fade .6s ease-out 1.2s forwards; }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   .plan, .plan-name, .plan-bg, .plan-bg * { transition: none; }
   .plan-bg .spin { animation: none; }

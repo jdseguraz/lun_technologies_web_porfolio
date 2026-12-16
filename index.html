@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luna Technologies — Software development studio</title>
-  <meta name="claude:search" content="Portfolio website for Luna Technologies, a software development studio that builds websites, apps, automations, AI tools and business software. Visitors browse featured projects, filter them by type, read services and an animated four-step process in ten languages, and get in touch. Night-sky look with the LUN logo rendered in 3D as a moon that turns under the mouse, project satellites crossing on atom-like orbits, and a starfield. Software agency site, studio showcase, case studies.">
+  <meta name="claude:search" content="Portfolio website for Luna Technologies, a software development studio that builds websites, apps, automations, AI tools and business software. Visitors browse featured projects, filter them by type, read services and an animated five-step process in ten languages, after a short 3D intro where the logo assembles itself, and get in touch. Night-sky look with the LUN logo rendered in 3D as a moon that turns under the mouse, project satellites crossing on atom-like orbits, and a starfield. Software agency site, studio showcase, case studies.">
   <meta name="description" content="Luna Technologies designs and builds websites, apps, automations and business software. If software can solve it, we build it.">
   <meta name="theme-color" content="#0a0c11">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -12,8 +12,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The intro plays once per visit (js/intro.js). Decided here, before the first paint, so it never flashes. -->
+  <script>try { if (sessionStorage.getItem("lun-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) throw 0; document.documentElement.classList.add("intro-on"); } catch (e) {}</script>
 </head>
 <body>
+  <!-- Intro: the LUN isotipo assembles itself in 3D (rendered in Blender, scripts/blender/intro.py). Its last frame is the
+       hero moon, so js/intro.js swaps it for the hero image and flies it into place. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <video class="intro-video" muted playsinline preload="auto">
+      <source src="assets/intro/intro-960.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="assets/intro/intro.mp4" type="video/mp4">
+    </video>
+    <img class="intro-img" src="assets/moon/frame-20.webp" alt="" width="900" height="900">
+    <p class="intro-skip" data-i18n="intro.skip">Click to skip</p>
+  </div>
   <a class="skip" href="#work" data-i18n="skip">Skip to work</a>
 
   <header class="nav" id="top">
@@ -263,5 +275,6 @@
   <script src="js/projects.js"></script>
   <script src="js/warp-carousel.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/intro.js"></script>
 </body>
 </html>

@@ -353,4 +353,5 @@ def main():
             print(f"frame {f + 1}/{FRAMES}")
 
 
-main()
+if __name__ == "__main__":  # intro.py imports build() without rendering the turntable
+    main()

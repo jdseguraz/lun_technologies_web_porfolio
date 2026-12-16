@@ -12,3 +12,5 @@ node_modules/
 # Blender preview still (scripts/blender/moon.py --preview)
 assets/moon/preview.png
 assets/moon/*.blend*
+build/
+__pycache__/
