@@ -62,7 +62,7 @@
       <canvas id="stars" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <p class="kicker" data-i18n="hero.kicker">Software development studio</p>
-        <h1 data-i18n="hero.title">We build what your competitors will copy.</h1>
+        <h1 data-i18n="hero.title">We design it, build it, launch it.</h1>
         <p class="lead" data-i18n="hero.lead">Websites, apps and custom software, designed and built for your business.</p>
         <div class="actions">
           <a class="btn primary" href="#work" data-i18n="hero.see">See our work</a>
@@ -122,15 +122,25 @@
       <div class="svc-grid" id="services-list"></div>
     </section>
 
-    <!-- The moon waxes from new to full as the line runs through the four steps; it replays each time the section comes into view. -->
+    <!-- The moon waxes from new to full as the line runs through the four steps; it replays each time the section comes into view.
+         Then a comet hops from step to step (main.js), and the moon keeps pulsing with a satellite in orbit. -->
     <section class="band process" id="process">
       <div class="process-head">
         <h2 data-i18n="process.title">How a project moves</h2>
         <svg class="process-moon" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
           <defs><radialGradient id="process-glow"><stop offset=".55" stop-color="#f3ecdf" stop-opacity=".28"/><stop offset="1" stop-color="#f3ecdf" stop-opacity="0"/></radialGradient></defs>
           <circle class="moon-glow" cx="60" cy="60" r="60" fill="url(#process-glow)"/>
+          <clipPath id="process-lit-clip"><use href="#process-lit"/></clipPath>
+          <circle class="moon-pulse" cx="60" cy="60" r="38"/>
+          <circle class="moon-pulse" cx="60" cy="60" r="38" style="animation-delay:1.3s"/>
+          <circle class="moon-orbit" cx="60" cy="60" r="54"/>
           <circle cx="60" cy="60" r="38" fill="#141924" stroke="#f3ecdf" stroke-opacity=".22"/>
           <path class="moon-lit" id="process-lit" fill="#f3ecdf" d=""/>
+          <!-- Craters show only on the lit part. -->
+          <g class="moon-craters" clip-path="url(#process-lit-clip)">
+            <circle cx="72" cy="48" r="6"/><circle cx="52" cy="70" r="4.5"/><circle cx="78" cy="72" r="3.5"/><circle cx="62" cy="40" r="2.5"/><circle cx="46" cy="52" r="3"/><circle cx="66" cy="84" r="2.5"/>
+          </g>
+          <g class="moon-sat"><circle cx="114" cy="60" r="3.2"/></g>
         </svg>
       </div>
       <div class="steps-wrap">

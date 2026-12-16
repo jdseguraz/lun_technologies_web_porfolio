@@ -35,6 +35,20 @@ window.PROJECTS = [
     url: null
   },
   {
+    slug: "essencs",
+    name: "ESSENCS",
+    client: "Perfume store",
+    category: "website",
+    year: 2026,
+    status: null,
+    summary:
+      "An online store for a perfumery: designer and Arabic fragrances with their notes, a video for each perfume, and orders placed by WhatsApp.",
+    stack: ["React", "Vite", "Tailwind 4"],
+    cover: { src: "assets/work/essencs.jpg", width: 1366, height: 820, alt: "ESSENCS catalogue: perfume cards in black and gold" },
+    glow: "#c9a24a",
+    url: "https://essencs.vercel.app/"
+  },
+  {
     slug: "unioncoop",
     name: "UnionCoop",
     client: "Cooperative network",
@@ -74,7 +88,7 @@ window.PROJECTS = [
     stack: ["Next.js 16", "React 19", "Supabase", "Postgres RLS", "dnd-kit", "Tailwind 4"],
     cover: { src: "assets/work/loft.jpg", width: 1182, height: 1600, alt: "Loft boards on desktop and mobile, with cards being dragged between columns" },
     glow: "#d9d2c3",
-    url: "https://loft-tau.vercel.app/"
+    url: null
   },
   {
     slug: "dialogica",
@@ -88,7 +102,7 @@ window.PROJECTS = [
     stack: ["React", "Vite", "Tailwind"],
     cover: { src: "assets/work/dialogica.jpg", width: 1093, height: 1600, alt: "Dialógica landing page sections: hero, team and client work" },
     glow: "#c8e000",
-    url: "https://dialogica.com.co/"
+    url: null
   },
   {
     slug: "aforix",

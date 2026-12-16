@@ -46,11 +46,12 @@
     business: '<path d="M6 34h28"/><rect x="9" y="20" width="5" height="10" rx="1"/><rect x="17.5" y="13" width="5" height="17" rx="1"/><rect x="26" y="7" width="5" height="23" rx="1"/>',
     automation: '<rect x="6" y="6" width="8" height="8" rx="2"/><rect x="26" y="6" width="8" height="8" rx="2"/><rect x="6" y="26" width="8" height="8" rx="2"/><rect x="26" y="26" width="8" height="8" rx="2"/><path d="M14 10h12M30 14v12M26 30H14M10 26V14"/>',
     ai: '<path d="M18 6c1.2 7.6 3.4 9.8 11 11-7.6 1.2-9.8 3.4-11 11-1.2-7.6-3.4-9.8-11-11 7.6-1.2 9.8-3.4 11-11z"/><path d="M31 26c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z"/>',
-    care: '<path d="M20 35s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 33 18c0 9.5-13 17-13 17z"/>'
+    care: '<path d="M20 35s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 33 18c0 9.5-13 17-13 17z"/>',
+    social: '<rect x="5" y="5" width="30" height="30" rx="8"/><circle cx="20" cy="20" r="6.5"/><path d="M28.5 11.5h.01"/><path d="M33 31.5c.4 2.2 1.1 2.9 3.3 3.3-2.2.4-2.9 1.1-3.3 3.3-.4-2.2-1.1-2.9-3.3-3.3 2.2-.4 2.9-1.1 3.3-3.3z"/>'
   };
-  const SERVICES = ["site", "app", "business", "automation", "ai", "care"];
-  const STEPS = ["discover", "design", "build", "launch"]; // icons follow the moon phases
-  const STEP_PHASE = [0.16, 0.5, 0.78, 1]; // crescent, first quarter, gibbous, full
+  const SERVICES = ["site", "app", "business", "automation", "ai", "care", "social"]; // the last one spans the whole row
+  const STEPS = ["talk", "discover", "design", "build", "launch"]; // icons follow the moon phases
+  const STEP_PHASE = [0.1, 0.28, 0.5, 0.76, 1]; // thin crescent, crescent, first quarter, gibbous, full
 
   /** Lit part of a waxing moon (lit from the right): phase 0 is new, 0.5 half, 1 full. */
   const moonPath = (cx, cy, r, phase) => {
@@ -77,37 +78,83 @@
   };
   const playProcess = () => {
     const start = performance.now();
-    const DURATION = 4200;
+    const DURATION = 5000;
     const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
     const tick = (now) => {
       if (!processPlaying) return;
       const x = Math.min(1, (now - start) / DURATION);
       processT = ease(x);
       paintProcess();
+      if (x < 1 && Math.random() < 0.6) spawnSpark(headPx());
       if (x < 1) requestAnimationFrame(tick); else { processPlaying = false; startSpotlight(); }
     };
     processPlaying = true;
     requestAnimationFrame(tick);
   };
   let processPlaying = false;
-  // Once the line is full, a light keeps running along it and a spotlight walks through the steps,
-  // so the section stays alive while it is on screen.
-  let spotTimer = 0, spotIndex = -1;
+  // Sparks fall off the comet as it moves along the line.
+  const headPx = () => {
+    const head = document.getElementById("steps-head");
+    return head.offsetLeft + head.offsetWidth / 2; // centre, from the track's left edge in either direction
+  };
+  const spawnSpark = (x) => {
+    const track = document.querySelector(".steps-track");
+    const sp = document.createElement("i");
+    sp.className = "spark";
+    sp.style.left = `${x}px`;
+    sp.style.setProperty("--dx", `${(Math.random() - 0.5) * 26}px`);
+    sp.style.setProperty("--dy", `${(Math.random() - 0.2) * 22}px`);
+    sp.style.setProperty("--s", (0.5 + Math.random()).toFixed(2));
+    track.appendChild(sp);
+    sp.addEventListener("animationend", () => sp.remove());
+  };
+
+  // Once the line is full the comet hops from step to step, throwing sparks; each step it lands on
+  // gets the spotlight, rings out, and its scene takes the stage. Runs while the section is on screen.
+  let spotTimer = 0, spotIndex = -1, hopRaf = 0;
+  const stepX = (li) => { // distance from the track's start to the step's moon centre
+    const track = document.querySelector(".steps-track").getBoundingClientRect();
+    const r = li.querySelector(".step-moon").getBoundingClientRect();
+    const c = r.left + r.width / 2;
+    return getComputedStyle(li).direction === "rtl" ? track.right - c : c - track.left;
+  };
+  const hop = (fromX, toX) => {
+    const head = document.getElementById("steps-head");
+    const t0 = performance.now(), DUR = 900;
+    cancelAnimationFrame(hopRaf);
+    head.style.opacity = "1";
+    const frame = (now) => {
+      const x = Math.min(1, (now - t0) / DUR);
+      const e = 1 - (1 - x) ** 3;
+      const pos = fromX + (toX - fromX) * e;
+      head.style.insetInlineStart = `${pos.toFixed(1)}px`;
+      if (x < 1) {
+        spawnSpark(headPx());
+        hopRaf = requestAnimationFrame(frame);
+      } else setTimeout(() => { head.style.opacity = "0"; }, 500);
+    };
+    hopRaf = requestAnimationFrame(frame);
+  };
   const startSpotlight = () => {
     const process = document.getElementById("process");
     process.classList.add("done");
     const step = () => {
-      const items = document.querySelectorAll("#steps li");
+      const items = [...document.querySelectorAll("#steps li")];
+      const prev = items[spotIndex];
       spotIndex = (spotIndex + 1) % items.length;
-      items.forEach((li, i) => li.classList.toggle("spot", i === spotIndex));
+      const li = items[spotIndex];
+      items.forEach((el) => el.classList.toggle("spot", el === li));
+      li.classList.remove("burst"); void li.offsetWidth; li.classList.add("burst");
+      hop(prev && spotIndex > 0 ? stepX(prev) : 0, stepX(li));
     };
     clearInterval(spotTimer); spotIndex = -1; step();
     spotTimer = setInterval(step, 2600);
   };
   const stopSpotlight = () => {
-    clearInterval(spotTimer); spotTimer = 0;
+    clearInterval(spotTimer); spotTimer = 0; cancelAnimationFrame(hopRaf);
     document.getElementById("process").classList.remove("done");
-    document.querySelectorAll("#steps li.spot").forEach((li) => li.classList.remove("spot"));
+    document.querySelectorAll("#steps li.spot, #steps li.burst").forEach((li) => li.classList.remove("spot", "burst"));
+    document.querySelectorAll(".steps-track .spark").forEach((sp) => sp.remove());
   };
 
   // ---- Renderers --------------------------------------------------------
@@ -436,12 +483,17 @@
 
   const renderServices = () => {
     document.getElementById("services-list").innerHTML = SERVICES.map((k) => `
-      <div class="svc${reveal ? " rise in" : ""}"><svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[k]}</svg><h3>${esc(t(`svc.${k}.t`))}</h3><p>${esc(t(`svc.${k}.d`))}</p></div>`).join("");
+      <div class="svc svc-${k}${reveal ? " rise in" : ""}"><svg viewBox="0 0 40 40" aria-hidden="true">${ICONS[k]}</svg><h3>${esc(t(`svc.${k}.t`))}</h3><p>${esc(t(`svc.${k}.d`))}</p></div>`).join("");
   };
 
-  // One small animated scene per step, so the idea reads before the text: a lens scans notes, a screen
+  // One small animated scene per step, so the idea reads before the text: a chat where it all starts, a lens scans notes, a screen
   // draws itself and gets clicked, code lines type out and pass, a rocket lifts off the moon. Each plays once its step is reached.
   const STEP_ART = {
+    talk: `<g class="msg msg-a"><path d="M26 12h50a12 12 0 0 1 0 24H32l-8 7v-7.5A12 12 0 0 1 26 12z"/><path class="txt" d="M30 24h36"/></g>
+      <g class="typing"><rect x="108" y="40" width="36" height="20" rx="10"/><circle cx="118" cy="50" r="2.4"/><circle cx="126" cy="50" r="2.4"/><circle cx="134" cy="50" r="2.4"/></g>
+      <g class="msg msg-b"><path d="M134 40H82a12 12 0 0 0 0 24h46l8 7v-7.5A12 12 0 0 0 134 40z"/><path class="txt" d="M84 52h40"/></g>
+      <g class="msg msg-c"><path d="M24 70h32a10 10 0 0 1 0 20H28l-6 5v-5.4A10 10 0 0 1 24 70z"/><path class="txt" d="M26 80h22"/></g>
+      <g class="idea"><circle cx="80" cy="80" r="6"/><path d="M80 66v-4M92 72l3-3M68 72l-3-3M95 82h4M65 82h-4"/></g>`,
     discover: `<g class="note"><rect x="16" y="18" width="36" height="24" rx="5"/><path d="M23 27h20M23 33h12"/></g>
       <g class="note"><rect x="62" y="12" width="36" height="24" rx="5"/><path d="M69 21h20M69 27h14"/></g>
       <g class="note"><rect x="108" y="22" width="36" height="24" rx="5"/><path d="M115 31h20M115 37h10"/></g>
@@ -473,6 +525,7 @@
   const renderSteps = () => {
     document.getElementById("steps").innerHTML = STEPS.map((k, i) => `<li class="${reveal ? "rise in" : ""}">
       <svg class="step-moon" viewBox="0 0 40 40" aria-hidden="true"><circle class="ping" cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="15"/><path d="${moonPath(20, 20, 15, STEP_PHASE[i])}"/></svg>
+      <span class="step-num" aria-hidden="true">0${i + 1}</span>
       <svg class="vig vig-${k}" viewBox="0 0 160 96" aria-hidden="true" focusable="false">${STEP_ART[k]}</svg>
       <h3>${esc(t(`step.${k}.t`))}</h3><p>${esc(t(`step.${k}.d`))}</p></li>`).join("");
     paintProcess();
@@ -494,8 +547,8 @@
   // No backend: the message is written here and opened in the visitor's own WhatsApp or Gmail,
   // so nothing leaves the browser until they press send there.
   const CONTACT = {
-    email: "hello@lunatechnologies.co", // sample address, replace before launch
-    whatsapp: "", // digits only with country code, e.g. 57XXXXXXXXXX; empty opens WhatsApp's contact picker
+    email: "emmanuelospina758@gmail.com",
+    whatsapp: "573024316353", // digits only, with the country code (57, Colombia)
   };
   const quote = document.getElementById("quote");
   const quoteError = document.getElementById("quote-error");

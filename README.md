@@ -17,7 +17,7 @@ Open `http://localhost:4321`.
 | Projects (add, remove, reorder) | `js/projects.js` |
 | All visible text, in 10 languages | `js/i18n.js` |
 | Order of services and steps, tools marquee | `js/main.js` (`SERVICES`, `STEPS`, `TOOLS`) |
-| Contact email | `index.html` |
+| Contact email and WhatsApp | `js/main.js` (`CONTACT`) |
 | Colours and fonts | `css/styles.css` (`:root`) |
 | 3D moon in the hero | `scripts/blender/moon.py` builds the isotipo in Blender and renders `assets/moon/frame-00…40.webp`; re-render with `blender -b -P scripts/blender/moon.py -- --frames` (`--preview` for one still) |
 | Logo | `assets/lun-isotipo.svg`, `assets/lun-wordmark.svg` (web, `currentColor`); originals from Figma in `assets/brand/` |
@@ -32,6 +32,5 @@ The site ships in the 10 most spoken languages (Ethnologue 2025, total speakers)
 
 ## Before launch
 
-- Replace the sample contact email in `index.html`.
-- Add live URLs for each project.
+- Add LauDesign's live URL once it is published. Only projects whose clients allow it get a link (today CONTRA/LUZ and ESSENCS); the rest stay private.
 - Have native speakers review the translations.

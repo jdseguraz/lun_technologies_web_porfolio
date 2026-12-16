@@ -520,7 +520,7 @@ void main(){
     const L = {
       P: current, from: current, to: current, t0: 0, n: STEP_FRAMES, v: 0, mode: "rest",
       nextAuto: Infinity, fadeFrom: current, fadeT0: 0, dragX: 0, dragP: 0, downX: 0, moved: false,
-      lastT: 0, visible: true, hiddenAt: 0
+      lastT: 0, visible: false, hiddenAt: 0 // stays paused until it first scrolls into view
     };
 
     const paintAll = (w) => {
@@ -673,6 +673,7 @@ void main(){
 
     // Open mid-rest, a moment before the first spin, as the original does.
     const t0 = performance.now() / 1000;
+    L.hiddenAt = t0; // the clock starts when the carousel is first seen, so it always opens on startIndex
     if (autoplay) {
       L.from = current - stepN + DRIFT;
       L.to = current + DRIFT;
@@ -680,7 +681,7 @@ void main(){
       L.n = STEP_FRAMES;
       L.mode = "spin";
       L.P = L.from + (L.to - L.from) * spin(REST_PHASE);
-      L.nextAuto = t0 + LEAD;
+      L.nextAuto = t0 + LEAD + gap * 0.6; // the opening card holds a moment longer before the first spin
     } else {
       L.nextAuto = t0 + gap;
     }
@@ -704,7 +705,7 @@ void main(){
       L.visible = vis;
       if (vis) kick();
     };
-    let inView = true;
+    let inView = false;
     const io = new IntersectionObserver((ents) => {
       inView = ents.some((e) => e.isIntersecting);
       setVisible(inView && document.visibilityState === "visible");
