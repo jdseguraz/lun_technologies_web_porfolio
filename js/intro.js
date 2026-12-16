@@ -1,12 +1,11 @@
 // Intro: the 3D video of the logo assembling itself (see the intro block in css/styles.css).
-// It plays once per visit: index.html skips it when sessionStorage has "lun-intro" or motion is reduced.
+// It plays on every load; index.html skips it only when the visitor asks for reduced motion.
 // The video's last frame is the hero moon, so at the end the still hero image takes its place and flies into the hero.
 (() => {
   const root = document.documentElement;
   const intro = document.getElementById("intro");
   if (!intro) return;
   if (!root.classList.contains("intro-on")) { intro.remove(); return; }
-  try { sessionStorage.setItem("lun-intro", "1"); } catch (e) {}
 
   const video = intro.querySelector(".intro-video");
   const img = intro.querySelector(".intro-img");
@@ -18,6 +17,11 @@
     hero?.style.removeProperty("opacity");
     intro.remove();
     root.classList.remove("intro-on");
+  };
+  // The page cannot scroll while the intro covers it, so a link to a section (#work) is honoured once it leaves.
+  const toSection = () => {
+    if (location.hash.length < 2) return;
+    try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) {}
   };
   // Animation "finish" events never fire in a background tab, so a timer always closes the intro too.
   const after = (anim, ms, fn) => {
@@ -36,6 +40,7 @@
     hero?.style.setProperty("opacity", "0");
     intro.classList.add("leave");
     root.classList.remove("intro-on"); // the page appears under the fading layer; the hero moon waits for the flight
+    toSection();
     intro.querySelector(".intro-skip").animate([{ opacity: 0 }], { duration: 300, fill: "forwards" });
     const to = target?.getBoundingClientRect();
     // Skipped midway, or the hero moon is not on screen: fade the whole layer out.

@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- The intro plays once per visit (js/intro.js). Decided here, before the first paint, so it never flashes. -->
-  <script>try { if (sessionStorage.getItem("lun-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) throw 0; document.documentElement.classList.add("intro-on"); } catch (e) {}</script>
+  <!-- The intro plays on every load (js/intro.js), except with reduced motion. Decided here, before the first paint,
+       so it never flashes. A reload opens at the top so the moon can land in the hero; a link to a section keeps its section. -->
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("intro-on"); if (!location.hash) { history.scrollRestoration = "manual"; scrollTo(0, 0); } }</script>
 </head>
 <body>
   <!-- Intro: the LUN isotipo assembles itself in 3D (rendered in Blender, scripts/blender/intro.py). Its last frame is the

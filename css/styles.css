@@ -531,7 +531,7 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
   .lang-btn { padding: 8px 12px; }
 }
 /* ---- Intro ---------------------------------------------------------------------
-   A 3D video of the logo assembling itself (scripts/blender/intro.py), once per visit while html.intro-on is set
+   A 3D video of the logo assembling itself (scripts/blender/intro.py), on every load while html.intro-on is set
    (index.html, js/intro.js). The video's centre square is the hero render, so --q sizes both the video and the
    still that takes its place at the end. If the script never runs, the failsafe hides the layer after 8 s. */
 .intro { display: none; }
