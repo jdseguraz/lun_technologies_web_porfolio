@@ -452,6 +452,10 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .foot nav a { color: var(--mute); text-decoration: none; padding: 8px 0; }
 .foot nav a:hover { color: var(--ink); }
+.foot-contact { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.foot-contact a { color: var(--ink); text-decoration: none; padding: 8px 0; display: inline-flex; align-items: center; gap: 8px; }
+.foot-contact a:hover { color: var(--accent); }
+.foot-contact svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .copy { color: var(--mute); font-size: 14px; }
 
 /* Language switcher */
@@ -472,6 +476,12 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
 /* Reveal on scroll (content stays visible without JS) */
 .js .rise { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .js .rise.in { opacity: 1; transform: none; }
+/* Service cards are cells of a grid whose 1px gaps draw the lines: the cell stays, its content rises. */
+.js .svc.rise { opacity: 1; transform: none; }
+.js .svc.rise > * { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.js .svc.rise.in > * { opacity: 1; transform: none; }
+.js .svc.rise.in > :nth-child(2) { transition-delay: .08s; }
+.js .svc.rise.in > :nth-child(3) { transition-delay: .16s; }
 
 /* Project entrance. Keyframes with backwards fill only hold the "from" state during the
    delay, so hover transitions on the card and cover work normally once it has played. */
@@ -496,6 +506,7 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
   .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .steps-track { display: none; }
+  .steps li:last-child { grid-column: 1 / -1; } /* five steps in two columns: the launch closes the row on its own */
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; text-align: left; }
@@ -529,6 +540,21 @@ h1 { font-size: clamp(40px, 6.2vw, 84px); line-height: 1.02; }
   .moon-wrap { width: 78%; }
   .lang-btn span { display: none; }
   .lang-btn { padding: 8px 12px; }
+  /* Services: icon beside the text, so seven cards take half the scroll. */
+  .svc { grid-template-columns: 32px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding: 20px 18px; }
+  .svc svg { grid-row: span 2; width: 32px; height: 32px; }
+  .svc h3 { font-size: 18px; }
+  .svc p { font-size: 14.5px; }
+  /* Process: the scene beside its step instead of above it. */
+  .steps { row-gap: 26px; }
+  .steps li { grid-template-columns: 116px minmax(0, 1fr); grid-template-areas: "vig moon" "vig title" "vig text"; column-gap: 16px; row-gap: 6px; align-items: start; }
+  .steps li .step-moon { grid-area: moon; width: 28px; height: 28px; margin: 0; }
+  .steps li .vig { grid-area: vig; max-width: none; }
+  .steps li h3 { grid-area: title; font-size: 19px; }
+  .steps li p { grid-area: text; font-size: 14.5px; }
+  .step-num { font-size: 32px; top: -4px; }
+  /* Form: full-width buttons, easy to hit with a thumb. */
+  .quote-send .btn { flex: 1 1 100%; justify-content: center; min-height: 48px; }
 }
 /* ---- Intro ---------------------------------------------------------------------
    A 3D video of the logo assembling itself (scripts/blender/intro.py), on every load while html.intro-on is set

@@ -1,6 +1,8 @@
 {
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Every cover has an 800 px copy next to it ("name-800.webp") for phones and the grid.
+  const small = (src) => src.replace(/\.webp$/, "-800.webp");
   document.documentElement.classList.add("js");
   document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -189,7 +191,7 @@
       const status = p.status ? t(`p.${p.slug}.status`, p.status) : "";
       return `
       <article class="card${p.url ? " linked" : ""}${animateCards && !seenCards.has(p.slug) ? " enter" : ""}" data-cat="${esc(p.category)}" data-slug="${esc(p.slug)}" id="project-${esc(p.slug)}"${filter !== "all" && p.category !== filter ? " hidden" : ""}>
-        <div class="cover" style="aspect-ratio: ${Number(p.cover.width) || 1600} / ${Number(p.cover.height) || 1000}"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt || p.name)}" loading="lazy" width="${Number(p.cover.width) || 1600}" height="${Number(p.cover.height) || 1000}">${status ? `<span class="badge">${esc(status)}</span>` : ""}${p.url ? `<span class="visit" aria-hidden="true">${esc(t("work.visit"))}<svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>` : ""}</div>
+        <div class="cover" style="aspect-ratio: ${Number(p.cover.width) || 1600} / ${Number(p.cover.height) || 1000}"><img src="${esc(small(p.cover.src))}" srcset="${esc(small(p.cover.src))} 800w, ${esc(p.cover.src)} 1600w" sizes="(max-width: 560px) 46vw, (max-width: 1000px) 31vw, 24vw" alt="${esc(p.cover.alt || p.name)}" loading="lazy" decoding="async" width="${Number(p.cover.width) || 1600}" height="${Number(p.cover.height) || 1000}">${status ? `<span class="badge">${esc(status)}</span>` : ""}${p.url ? `<span class="visit" aria-hidden="true">${esc(t("work.visit"))}<svg viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></span>` : ""}</div>
         <div class="info">
           <h3>${p.url ? `<a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(`${p.name}, ${t("work.visit")} (${t("work.newtab")})`)}">${esc(p.name)}</a>` : esc(p.name)}</h3>
           <div class="meta"><span>${esc(t(`p.${p.slug}.client`, p.client))}</span><span>${esc(p.year)}</span></div>
@@ -240,7 +242,9 @@
     const box = document.getElementById("moon3d");
     const hero = document.querySelector(".hero");
     const src = (f) => `assets/moon/frame-${String(f).padStart(2, "0")}.webp`;
-    if (img && !reduced) {
+    // Only a mouse can turn the moon, so touch screens keep the single still and skip the other 40 frames (~1.9 MB).
+    const canTurn = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (img && !reduced && canTurn) {
       // Swapping an <img> src blanks it while the next frame decodes, so the <img> gives way to a canvas
       // that draws decoded frames. Frames decode one at a time, from the middle outwards, after the page
       // has loaded: decoding all 41 at once stalls rendering for seconds. Until a frame is ready the
@@ -343,13 +347,14 @@
   };
 
   const coverImages = new Map();
+  const narrow = window.matchMedia("(max-width: 700px)").matches; // the carousel card is small there: the 800 px file is enough
   const coverFor = (p) => {
     let img = coverImages.get(p.slug);
     if (!img) {
       img = new Image();
       img.decoding = "async";
       img.addEventListener("load", () => carousel?.repaint(), { once: true });
-      img.src = p.cover.src;
+      img.src = narrow ? small(p.cover.src) : p.cover.src;
       coverImages.set(p.slug, img);
     }
     return img.complete && img.naturalWidth ? img : null;
@@ -595,11 +600,23 @@
     `<li role="option" id="lang-${esc(l.code)}" data-code="${esc(l.code)}" lang="${esc(l.code)}" tabindex="-1"><img class="flag" src="${flagSrc(l.code)}" alt="" width="20" height="20"><bdi>${esc(l.name)}</bdi></li>`).join("");
   const options = [...langList.querySelectorAll("[role=option]")];
 
+  // Noto fonts for scripts Inter does not cover, loaded the first time their language is chosen.
+  const SCRIPT_FONTS = { ar: "Noto+Sans+Arabic", bn: "Noto+Sans+Bengali", hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC" };
+  const loadScriptFont = (code) => {
+    const fam = SCRIPT_FONTS[code];
+    if (!fam || document.querySelector(`link[data-font="${code}"]`)) return;
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.dataset.font = code;
+    l.href = `https://fonts.googleapis.com/css2?family=${fam}:wght@400;500;600&display=swap`;
+    document.head.append(l);
+  };
+
   const setLang = (code, persist) => {
     lang = supported.includes(code) ? code : "en";
     const meta = I18N.languages.find((l) => l.code === lang);
     const root = document.documentElement;
     root.lang = lang;
+    loadScriptFont(lang);
     root.dir = meta?.dir === "rtl" ? "rtl" : "ltr";
     langCurrent.textContent = meta?.name || lang;
     langFlag.src = flagSrc(lang);

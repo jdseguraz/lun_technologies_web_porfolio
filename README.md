@@ -25,7 +25,7 @@ Open `http://localhost:4321`.
 
 ### Add a project
 
-Append an object to `window.PROJECTS` in `js/projects.js` with `cover: { src, width, height, alt }` pointing to a screenshot in `assets/work/`, a `glow` colour for the featured carousel, and set `url` when the site is live. Every project appears twice: on the featured 3D carousel (`js/warp-carousel.js`, cards painted in `js/main.js`) and in the "All projects" masonry below it. A tall full-page screenshot keeps its height in the masonry, which is what gives it the Pinterest look. Then add `p.<slug>.client`, `p.<slug>.summary` (and `p.<slug>.status` if any) to each language in `js/i18n.js`; English is the fallback for anything missing.
+Append an object to `window.PROJECTS` in `js/projects.js` with `cover: { src, width, height, alt }` pointing to a screenshot in `assets/work/` saved as WebP (up to 1600 px wide) with an 800 px copy beside it named `<name>-800.webp`, which phones and the grid use, a `glow` colour for the featured carousel, and set `url` when the site is live. Every project appears twice: on the featured 3D carousel (`js/warp-carousel.js`, cards painted in `js/main.js`) and in the "All projects" masonry below it. A tall full-page screenshot keeps its height in the masonry, which is what gives it the Pinterest look. Then add `p.<slug>.client`, `p.<slug>.summary` (and `p.<slug>.status` if any) to each language in `js/i18n.js`; English is the fallback for anything missing.
 
 ### Languages
 
