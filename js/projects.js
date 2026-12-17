@@ -91,20 +91,6 @@ window.PROJECTS = [
     url: null
   },
   {
-    slug: "dialogica",
-    name: "Dialógica",
-    client: "Learning consultancy",
-    category: "website",
-    year: 2026,
-    status: null,
-    summary:
-      "A landing page for a Colombian learning consultancy: an editorial look, a services grid that holds up on mobile, client logos and a contact form.",
-    stack: ["React", "Vite", "Tailwind"],
-    cover: { src: "assets/work/dialogica.webp", width: 1093, height: 1600, alt: "Dialógica landing page sections: hero, team and client work" },
-    glow: "#c8e000",
-    url: null
-  },
-  {
     slug: "aforix",
     name: "Aforix",
     client: "Healthcare and banking operations",
